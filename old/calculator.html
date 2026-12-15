@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baskara Numerology Calculator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f4ff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #4a90e2;
+        }
+
+        label {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        input[type="text"] {
+            padding: 12px 15px;
+            width: 100%;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4a90e2;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            background-color: #4a90e2;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #357ab8;
+        }
+
+        #helpText, #resultTextTotal {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #333;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>V Star Astro Therapy  Numerology Calculator</h1>
+        <label for="personName">Enter Name:</label>
+        <input type="text" id="personName" placeholder="Type here...">
+        <button id="runBtn">Calculate</button>
+        <div id="helpText"></div>
+        <div id="resultTextTotal"></div>
+    </div>
+
+    <script>
+        document.getElementById('runBtn').addEventListener('click', function() {
+            const input = document.getElementById('personName').value;
+            const formattedInput = digitise(input.replace(/[-+.^:,]/g, '').toUpperCase());
+            document.getElementById('helpText').innerText = formatPyramidCal1(formattedInput);
+            document.getElementById('resultTextTotal').innerText = formatPyramidCal2(formattedInput);
+        });
+
+        function digitise(str) {
+            let result = '';
+            for (const char of str) {
+                if (char !== ' ') {
+                    result += a2no(char);
+                }
+            }
+            return result;
+        }
+
+        function digitiseInt(str) {
+            let total = 0;
+            for (const char of str) {
+                if (char !== ' ') {
+                    total = digit2Tot(total, parseInt(a2no(char)));
+                }
+            }
+            return total;
+        }
+
+        function a2no(letr) {
+            const a2narr = {
+                'A': 1, 'I': 1, 'J': 1, 'Q': 1, 'Y': 1,
+                'B': 2, 'K': 2, 'R': 2,
+                'C': 3, 'G': 3, 'L': 3, 'S': 3,
+                'D': 4, 'M': 4, 'T': 4,
+                'E': 5, 'H': 5, 'N': 5, 'X': 5,
+                'U': 6, 'V': 6, 'W': 6,
+                'O': 7, 'Z': 7,
+                'F': 8, 'P': 8,
+                '1': 1, '2': 2, '3': 3, '4': 4, '5': 5,
+                '6': 6, '7': 7, '8': 8, '9': 9, '0': 0
+            };
+            return a2narr[letr] || 0;
+        }
+
+        function digit2Tot(x, y) {
+            return (x + y > 9) ? (x + y - 9) : (x + y);
+        }
+
+        function formatPyramidCal1(str) {
+            let result = '';
+            let currentStr = str;
+            let finalResult = 0;
+            while (currentStr.length > 1) {
+                let tempStr = '';
+                for (let i = 0; i < currentStr.length - 1; i++) {
+                    const zValue = digit2Tot(parseInt(currentStr[i]), parseInt(currentStr[i + 1]));
+                    tempStr += zValue;
+                }
+                result += `${currentStr} = ${digitiseInt(currentStr)}\n`;
+                currentStr = tempStr;
+            }
+            result += `${currentStr} = ${digitiseInt(currentStr)}`;
+            finalResult = digitiseInt(currentStr);
+            return result;
+        }
+
+        function formatPyramidCal2(str) {
+            return ''; // Empty function as the result is included in formatPyramidCal1
+        }
+    </script>
+</body>
+</html>

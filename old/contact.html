@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | V Star Astro Therapy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;  }
+
+        /* Background and container styling */
+        body {
+           
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+       
+        /* Header and text */
+        .contact-header h1 {
+            font-size: 23px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #45bb45;
+        }
+
+        .contact-header p {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #ffaf7b;
+        }
+
+        /* Form styling */
+        .contact-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact-form label {
+            font-weight: bold;
+            color: #ffaf7b;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            background-color: #f3eaea;
+            font-size: 1em;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .connect-button {
+            background-color: #ffaf7b;
+            color: #fff;
+            padding: 10px 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .connect-button:hover {
+            background-color: #d76d77;
+        }
+
+        /* Contact Info Section */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .contact-info p, .contact-info a {
+            color: #ffaf7b;
+            font-size: 1em;
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            color: #ffaf7b;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffaf7b;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container">
+        <div class="contact-header">
+            <h1>Contact Nextgen Astro Numerovisions</h1>
+            <p>Get in touch with us for guidance, support, and consultations.</p>
+        </div>
+
+        <form class="contact-form" >
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your Name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="Your Email">
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required placeholder="Subject">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Your Message"></textarea>
+
+            <button type="button" id="connect-button" class="connect-button">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <p>Or reach out to us at:</p>
+            <p>Email: info@nextgenastronumerovisions.com</p>
+            <p>Phone: +91 7449-077999</p>
+            
+        </div>
+    </div>
+    <script>
+        // Send form data to WhatsApp
+        document.getElementById('connect-button').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message1 = document.getElementById('message').value;
+        
+            
+            const message = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n Message: ${message1}`;
+            const whatsappNumber = '7449077999';
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            if (!name || !email || !subject || !message1 ) {
+        alert("Please fill out all required fields.");
+        return; // Stop further execution if any field is empty
+    }
+            window.location.href = whatsappURL;
+            // Close the current page
+    window.close();
+        });
+    </script>
+</body>
+</html>

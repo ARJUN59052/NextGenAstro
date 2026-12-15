@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice to Text (Tamil)</title>
+    <style>
+        #result {
+            font-size: 1.5em;
+            color: #333;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 600px;
+        }
+        #start-btn {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #start-btn:disabled {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Voice to Text (Tamil)</h1>
+    <button id="start-btn">Start Voice Recognition</button>
+    <div id="result">Recognized text will appear here...</div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const resultDiv = document.getElementById('result');
+
+        // Check if the browser supports Speech Recognition
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            resultDiv.innerHTML = "Sorry, your browser doesn't support Speech Recognition.";
+            startBtn.disabled = true;
+        } else {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ta-IN'; // Tamil language
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            startBtn.onclick = () => {
+                resultDiv.innerHTML = "Listening...";
+                try {
+                    recognition.start();
+                } catch (error) {
+                    resultDiv.innerHTML = `Error: ${error.message}. Please try refreshing the page.`;
+                }
+            };
+
+            // Capture the recognized speech
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                resultDiv.innerHTML = `Recognized: ${transcript}`;
+            };
+
+            // Handle errors
+            recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    resultDiv.innerHTML = "Permission to use microphone denied. Please allow access.";
+                } else {
+                    resultDiv.innerHTML = `Recognition error: ${event.error}`;
+                }
+            };
+
+            // Stop recognition if no speech is detected
+            recognition.onspeechend = () => {
+                recognition.stop();
+                resultDiv.innerHTML += "<br>Listening ended.";
+            };
+        }
+    </script>
+
+</body>
+</html>

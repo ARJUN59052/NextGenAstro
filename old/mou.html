@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoU Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        h2 {
+            color: #597cff;
+            text-align: center;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="number"],
+        .form-container input[type="date"],
+        .form-container input[type="radio"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .form-container button {
+            background-color: #597cff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .form-container button:hover {
+            background-color: #4e6fd9;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+        .form-container .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>MoU Registration Form for College Partnership</h2>
+
+<div class="form-container">
+    <form method="POST" action="submit_mou_form.php">
+        
+        <h3>1. College Information</h3>
+        <label for="college_name">College Name:</label>
+        <input type="text" name="college_name" id="college_name" required>
+        
+        <label for="college_address">College Address:</label>
+        <input type="text" name="college_address" id="college_address" required>
+        
+        <label for="city">City:</label>
+        <input type="text" name="city" id="city" required>
+        
+        <label for="state">State:</label>
+        <input type="text" name="state" id="state" required>
+        
+        <label for="pin_code">Pin Code:</label>
+        <input type="text" name="pin_code" id="pin_code" required>
+        
+        <label for="college_contact">College Contact Number:</label>
+        <input type="text" name="college_contact" id="college_contact" required>
+        
+        <label for="college_email">College Email:</label>
+        <input type="email" name="college_email" id="college_email" required>
+
+        <h3>2. Authorized Representative Information</h3>
+        <label for="representative_name">Representative Name:</label>
+        <input type="text" name="representative_name" id="representative_name" required>
+        
+        <label for="representative_designation">Designation:</label>
+        <input type="text" name="representative_designation" id="representative_designation" required>
+        
+        <label for="representative_email">Representative Email:</label>
+        <input type="email" name="representative_email" id="representative_email" required>
+        
+        <label for="representative_contact">Representative Contact Number:</label>
+        <input type="text" name="representative_contact" id="representative_contact" required>
+
+        <h3>3. Program Details</h3>
+        <label for="total_students">Total Number of Students (Approx):</label>
+        <input type="number" name="total_students" id="total_students" required>
+        
+        <label for="start_date">Preferred Program Start Date:</label>
+        <input type="date" name="start_date" id="start_date" required>
+        
+        <label for="duration">Duration of Training (in months):</label>
+        <input type="number" name="duration" id="duration" required>
+        
+        <label>Preferred Mode of Training:</label>
+        <input type="radio" name="training_mode" value="Online" required> Online
+        <input type="radio" name="training_mode" value="Offline" required> Offline
+        <input type="radio" name="training_mode" value="Hybrid" required> Hybrid
+
+        <h3>4. Agreement Confirmation</h3>
+        <div class="checkbox-group">
+            <input type="checkbox" name="agreement" required> I agree to collaborate with Freshirea for project training, certificates, and placement support.
+        </div>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" name="infrastructure" required> I confirm that the necessary infrastructure will be provided.
+        </div>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" name="student_data" required> I agree to provide the necessary student details for registration.
+        </div>
+
+        <h3>5. Signature</h3>
+        <label for="signature">College Representative Signature:</label>
+        <input type="text" name="signature" id="signature" required>
+        
+        <label for="date">Date:</label>
+        <input type="date" name="date" id="date" required>
+
+        <button type="submit">Submit Form</button>
+    </form>
+</div>
+
+</body>
+</html>
+        

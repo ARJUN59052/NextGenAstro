@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Gemstone Astro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 2rem;
+            color: white;
+        }
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .hero {
+            background: url('as.jpg') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            background-color: rgba(250, 248, 248, 0.925);
+            border-radius: 15px;
+            padding: 10px;
+            color: green;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .hero a {
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .cv {
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+        
+        }
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        section h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .gemstone-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-family: 'Poppins', sans-serif;
+            gap: 20px;
+        }
+        .gemstone-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 30%;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .gemstone-card:hover {
+            transform: translateY(-10px);
+        }
+        .gemstone-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .gemstone-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .gemstone-card p {
+            font-size: 1rem;
+            color: #777;
+            font-family: 'Poppins', sans-serif;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        .btn.buy-btn {
+            background-color: #28a745;
+        }
+        .btn.buy-btn:hover {
+            background-color: #218838;
+        }
+        .discount {
+            font-size: 18px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: gray;
+            margin-left: 10px;
+        }
+        .new-price {
+            font-weight: bold;
+            color: black;
+        }
+        .rating {
+          
+            align-items: center;
+            font-size: 18px;
+            text-align: center;
+        }
+        .stars {
+            color: black;
+        }
+        .stars::before {
+            content: '★★★★★';
+        }
+        .rating-value {
+            color: gray;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        @media (max-width: 767px) {
+            .hero h2 {
+  font-size: 20px;
+            }
+            .gemstone-grid {
+            display: flex;
+            
+            justify-content: space-around;
+           flex-direction: column;
+            gap: 20px;
+        }
+        .gemstone-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .gemstone-card:hover {
+            transform: translateY(-10px);
+        }
+        .gemstone-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .gemstone-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .gemstone-card p {
+            font-size: 1rem;
+            color: #777;
+        }
+        }
+    </style>
+</head>
+<body>
+
+
+
+<!-- Hero Section -->
+<div class="hero">
+    <h2>Explore the Power of Gemstones</h2>
+    <p>Unlock the Potential of Cosmic Energy with Precious Gemstones</p>
+    <a href="stone_connect.html">  📞 Call Consultation</a>
+</div>
+
+<!-- About Gemstones Section -->
+<section>
+    <h3>What are Gemstones?</h3>
+    <p>Gemstones have been used for centuries in astrology to bring balance, clarity, and energy into people's lives. Each gemstone is associated with different planets and zodiac signs, carrying unique cosmic energies.</p>
+</section>
+
+<!-- Find Your Gemstone Form 
+<section>
+    <h3>Find Your Gemstone</h3>
+    <form action="#" method="post">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="date" name="birthdate" required>
+        <select name="zodiac" required>
+            <option value="" disabled selected>Select Your Zodiac</option>
+            <option value="Aries">Aries</option>
+            <option value="Taurus">Taurus</option>
+            <option value="Gemini">Gemini</option>
+           
+        </select>
+        <button type="submit">Get My Gemstone</button>
+    </form>
+</section>-->
+
+<!-- Popular Gemstones Section -->
+<section>
+    <h3>Popular Gemstones</h3>
+    <div class="gemstone-grid">
+        <div class="gemstone-card">
+            <img src="image.png" alt="Ruby">
+            <h4>Yellow Sapphire (Pukhraj)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone1.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="abc.jpg" alt="Ruby">
+            <h4>Blue Sapphire (Neelam)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 12,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone2.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="2.jpg" alt="Ruby">
+            <h4>Ruby (Manik)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone3.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="3.jpg" alt="Ruby">
+            <h4>Emerald (Panna Stone)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone4.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="4.jpg" alt="Ruby">
+            <h4>Red Coral (Moonga)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone5.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="5.jpg" alt="Ruby">
+            <h4>Opal (Dudhiya Pathar)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone6.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="6.jpg" alt="Ruby">
+            <h4>Hessonite (Gomed)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone7.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="7.jpg" alt="Ruby">
+            <h4>Pearl Stone (Moti)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone8.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="8.jpg" alt="Ruby">
+            <h4>Amethyst (Kathela/Jamunia stone)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone9.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="9.jpg" alt="Ruby">
+            <h4>Brown Jasper</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone10.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="11.jpg" alt="Ruby">
+            <h4>Turquoise/Firoza</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone11.html" class="btn buy-btn">Buy</a>
+        </div><div class="gemstone-card">
+            <img src="12.jpg" alt="Ruby">
+            <h4>Garnet (Tamra)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone12.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="13.jpg" alt="Ruby">
+            <h4>Lapis Lazuli</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone13.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="14.jpg" alt="Ruby">
+            <h4>Cat’s Eye (Lehsunia)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone14.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="34.jpg" alt="Ruby">
+            <h4>Peridot</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone15.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="35.jpg" alt="Ruby">
+            <h4>Pitambari Neelam (Bicolor Sapphire)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone16.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="17.jpg" alt="Ruby">
+            <h4>Iolite (Neeli)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone17.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="18.jpg" alt="Ruby">
+            <h4>Moonstone (Blue Sheen)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone18.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="19.jpg" alt="Ruby">
+            <h4>Fresh Water Pearl</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone19.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="20.jpg" alt="Ruby">
+            <h4>Tiger Eye Gemstone</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone20.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="22.jpg" alt="Ruby">
+            <h4>Citrine (Sunela)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone21.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="23.jpg" alt="Ruby">
+            <h4>South Sea Pearl</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone22.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="24.jpg" alt="Ruby">
+            <h4>Zircon (Jarkan)</h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone23.html" class="btn buy-btn">Buy</a>
+        </div>
+        <div class="gemstone-card">
+            <img src="25.jpg" alt="Ruby">
+            <h4>Semi-Precious Stones
+            </h4>
+            <p class="discount">
+                <span class="new-price">Rs. 9,450.00</span>
+                <span class="old-price">Rs. 10,000.00</span>
+            </p>
+            <div class="rating">
+                <span class="stars"></span>
+                <span class="rating-value">(5.0)</span>
+            </div>
+            <a href="stone24.html" class="btn buy-btn">Buy</a>
+        </div>
+    </div>
+</section>
+
+<!-- Success Stories Section -->
+<!-- <section>
+    <h3>Real Gemstone Success Stories</h3>
+    <div class="gemstone-grid">
+        Repeat Success Cards here 
+        <div class="gemstone-card">
+            <h4>John's Experience</h4>
+            <p>Ruby helped me gain confidence and success in my business. My life took a positive turn after wearing it.</p>
+        </div>
+        <div class="gemstone-card">
+            <h4>Emily's Experience</h4>
+            <p>Emerald brought clarity and better communication skills into my professional life. I highly recommend it.</p>
+        </div>
+    </div>
+</section> -->
+
+<!-- Consultation Section -->
+<section>
+    <h3>Need Personalized Guidance?</h3>
+    <p>Book a personal consultation with our astrologer to discover which gemstone can help you achieve your goals.</p>
+    <a class="cv" href="stone_connect.html">Book an Astro Consultation</a>
+</section>
+
+<!-- Footer Section -->
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="about">
+                <h3>About Us</h3>
+                <p>Nextgen Astro Numero Visions combines astrology and numerology to provide insightful guidance for personal and business success. It offers modern solutions based on ancient sciences to shape a prosperous future.</p>
+                <a href="">www.NextGenAstro.com</a>
+            </div>
+            <div class="links">
+                <h3>Short Links</h3>
+                <ul>
+                    <li><a href="about2.html">About Us</a></li><br>
+                
+                    <li><a href="Refunds.html">Refunds & Cancellation</a></li><br>
+                    <li><a href="Privacy.html">Privacy Policy</a></li><br>
+                    <li><a href="Terms.html">Terms and condition</a></li><br>
+                    <li><a href="contact1.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="contact">
+                <h3>Follow Us</h3>
+                <p>📞 +91 74490 77999</p>
+                <p>📧 email@gmail.com</p>
+            </div>
+        
+
+</footer>
+<footer1>
+    <div class="copyright">
+        copyright © 2024 Nextgen Astro Numerovisions. All Rights Reserved.
+    </div>
+</footer1>
+</body>
+</html>

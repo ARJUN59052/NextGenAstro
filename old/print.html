@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-page Print Design</title>
+    <style>
+        /* Base styles for screen */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        .page {
+            width: 210mm; /* A4 width */
+            height: 297mm; /* A4 height */
+            border: 1px solid #ccc; /* Optional border for preview */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #fff;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            position: relative;
+            padding: 0;
+        }
+
+        .print-button {
+            margin: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: blue;
+            color: white;
+            border-radius: 12px;
+            border-color: white;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        /* Image styling to fit within the A4 page */
+        .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+        }
+
+        /* Print styles */
+        @media print {
+            /* Hide the print button in print view */
+            .print-button {
+                display: none;
+            }
+
+            /* Page setup for print */
+            @page {
+                size: A4; /* Set size to A4 */
+                margin: 0; /* Remove default margins */
+            }
+
+            /* Remove borders in print view */
+            .page {
+                page-break-after: always;
+                border: none;
+                margin: 0;
+            }
+        }
+        .page1{
+            background-image: url('design1.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+        }
+        .input-box1{
+            padding: 10px;
+            margin-left: 170px;
+            margin-top: 115px;
+            width: 80%;
+      max-width: 250px;
+      min-height: 40px; /* Minimum height for the textarea */
+      padding: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      resize: none; /* Prevents manual resizing by dragging */
+      overflow: hidden; /* Hides scrollbar */
+
+        }
+        .input-box2{
+            padding: 10px;
+            margin-left: 130px;
+            margin-top: 115px;
+            width: 80%;
+      max-width: 250px;
+      min-height: 40px; /* Minimum height for the textarea */
+      padding: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      resize: none; /* Prevents manual resizing by dragging */
+      overflow: hidden; /* Hides scrollbar */
+
+        }
+        .pagecolumn1{
+            display: flex;
+            flex-direction: row;
+        }
+        .textarea-box{
+            width: 100%;
+      max-width: 450px;
+      min-height: 40px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 160px;
+      margin-top: 70px;
+        }
+        .textarea-box1{
+            width: 100%;
+      max-width: 650px;
+      min-height: 60px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 40px;
+      margin-top: 140px;
+        }
+        .textarea-box2{
+            width: 100%;
+      max-width: 650px;
+      min-height: 60px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 60px;
+      margin-top: 95px;
+        }
+        .pagecolumn2{
+            display: flex;
+            flex-direction: row;
+        }
+        .textarea-box3{
+            width: 100%;
+      max-width: 170px;
+      max-height: 270px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 60px;
+      margin-top: 75px;
+        }
+        .textarea-box4{
+            width: 100%;
+      max-width: 170px;
+      max-height: 270px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 75px;
+        }
+        .textarea-box5{
+            width: 100%;
+      max-width: 170px;
+      max-height: 270px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 75px;
+        }
+        .page2{
+            background-image: url('design2.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page3{
+            background-image: url('design3.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page4{
+            background-image: url('design4.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page5{
+            background-image: url('design5.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page6{
+            background-image: url('design6.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page7{
+            background-image: url('design7.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }.page8{
+            background-image: url('design8.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page9{
+            background-image: url('design9.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page10{
+            background-image: url('design10.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page11{
+            background-image: url('design11.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+        .page12{
+            background-image: url('design12.jpg');
+      background-size: cover; /* Ensures the image covers the entire div */
+      background-position: center; /* Centers the image within the div */
+      width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire page */
+            object-position: center; /* Center the image within the page */
+       
+      
+        }
+    /* Checkbox styling */
+    .styled-checkbox {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 210px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* Checkbox styling */
+    .styled-checkbox2{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 210px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* Checkbox styling */
+    .styled-checkbox3 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 110px;
+        margin-top: 210px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* Checkbox styling */
+    .styled-checkbox4 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 180px;
+        margin-top: 210px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* Checkbox styling */
+    .styled-checkbox5{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox6 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox7 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 120px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox8 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 180px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .styled-checkbox9 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 150px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox10 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 130px;
+        margin-top: 150px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox11 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 130px;
+        margin-top: 150px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox12 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 180px;
+        margin-top: 150px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    
+
+    .styled-checkbox13 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 140px;
+        margin-top: 146px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox14 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 130px;
+        margin-top: 146px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox15 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 120px;
+        margin-top: 146px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox16 {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 180px;
+        margin-top: 146px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .textarea-boxp1{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-boxp2{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgba(0, 255, 255, 0);
+      outline: none;
+      font-size: 18px;
+     
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-boxp3{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-boxp4{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgba(0, 255, 255, 0);
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-3boxp5{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-3boxp6{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-3boxp7{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }.textarea-3boxp8{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-4boxp1{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-4boxp2{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+    .textarea-4boxp3{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }.textarea-4boxp4{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+      background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 9px;
+    }
+      /* Checkbox styling */
+      .styled-checkbox17{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 120px;
+        margin-top: 225px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+      /* Checkbox styling */
+      .styled-checkbox18{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 133px;
+        margin-top: 225px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+      /* Checkbox styling */
+      .styled-checkbox19{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 120px;
+        margin-top: 225px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+      /* Checkbox styling */
+      .styled-checkbox20{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 200px;
+        margin-top: 225px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    /* Checkbox styling */
+    .styled-checkbox21{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 110px;
+        margin-top: 105px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    /* Checkbox styling */
+    .styled-checkbox22{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 145px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    /* Checkbox styling */
+    .styled-checkbox23{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 125px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    /* Checkbox styling */
+    .styled-checkbox24{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 193px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox25{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 113px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox26{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 141px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox27{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox28{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 193px;
+        margin-top: 100px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .textarea-boxp5{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-8boxp1{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-9boxp1{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-8boxp2{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-6boxp1{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px; 
+    }
+    .textarea-6boxp2{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-7boxp1{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-7boxp2{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .styled-checkbox29{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 120px;
+        margin-top: 140px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox30{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 133px;
+        margin-top: 140px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox31{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 133px;
+        margin-top: 140px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox32{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 173px;
+        margin-top: 140px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .styled-checkbox33{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .styled-checkbox34{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 133px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .styled-checkbox35{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .styled-checkbox36{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 183px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox37{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox38{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 133px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox39{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled-checkbox40{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 183px;
+        margin-top: 95px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .textarea-boxp6{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-5boxp1{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .textarea-5boxp2{
+        width: 100%;
+      max-width: 630px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 19px;
+    }
+    .styled1{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 493px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled2{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 110px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled3{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 493px;
+        margin-top: 15px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled4{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 15px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled5{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 493px;
+        margin-top: 10px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .styled6{
+        position: relative;
+        width: 24px;
+        height: 24px;
+        margin-left: 123px;
+        margin-top: 10px;
+        border: 2px solid blue;
+        border-radius: 5px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .textareaname{
+        width: 100%;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 18px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 80px;
+      margin-top: 139px;
+    }
+    .inputname1{
+        padding: 1px;
+            margin-left: 185px;
+            margin-top: 1px;
+            width: 60%;
+            margin-top: 5px;
+      max-width: 250px;
+      min-height: 10px; /* Minimum height for the textarea */
+     
+      font-size: 18px;
+      border: none;
+      background-color: rgba(240, 248, 255, 0);
+      border-radius: 5px;
+      outline: none;
+      resize: none; /* Prevents manual resizing by dragging */
+      overflow: hidden; /* Hides scrollbar */
+    }
+    .inputname2{
+        padding: 5px;
+            margin-left: 125px;
+        
+            width: 60%;
+            margin-top: 5px;
+      max-width: 250px;
+      min-height: 10px; /* Minimum height for the textarea */
+      
+      font-size: 18px;
+      border: none;
+      background-color: rgba(240, 248, 255, 0);
+      border-radius: 5px;
+      outline: none;
+      resize: none; /* Prevents manual resizing by dragging */
+      overflow: hidden; /* Hides scrollbar */ 
+    }
+    .textarea-list{
+        width: 250px;
+      max-width: 580px;
+      min-height: 45px; /* Set a minimum height */
+      
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 15px;
+    
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 460px;
+      margin-top: 155px;
+    }
+    .textarea-list2{
+        width: 250px;
+      max-width: 580px;
+      min-height: 40px; /* Set a minimum height */
+    
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 15px;
+    background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 460px;
+      margin-top: 1px;
+    }
+    .textarea-list3{
+        width: 250px;
+      max-width: 580px;
+      min-height: 40px; /* Set a minimum height */
+    
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 15px;
+    background-color: rgba(0, 255, 255, 0);
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 460px;
+      margin-top: 16px;
+    }
+    .textarea-box6{
+            width: 100%;
+      max-width: 76px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+  
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 60px;
+      margin-top: 185px;
+        }
+        .textarea-box7{
+            width: 80%;
+      max-width: 140px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 20px;
+      margin-top: 185px;
+        } .textarea-box8{
+            width: 100%;
+      max-width: 140px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 20px;
+      margin-top: 185px;
+        }
+
+        
+        .textarea-12box1{
+            width: 100%;
+      max-width: 95px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+  
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 50px;
+      margin-top: 185px;
+        }
+        .textarea-12box2{
+            width: 100%;
+      max-width: 140px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+margin-right: 10px;
+
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 10px;
+      margin-top: 185px;
+        } .textarea-12box3{
+            width: 100%;
+      max-width: 140px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 1px;
+      margin-top: 185px;
+        }
+        .textarea-12box4{
+            width: 100%;
+      max-width: 145px;
+      min-height: 800px; /* Set a minimum height */
+      padding: 10px;
+
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    
+      font-size: 18px;
+      resize: none; /* Prevents manual resizing */
+      overflow: hidden; /* Hides scrollbars */
+      margin-left: 25px;
+      margin-top: 185px;
+        }
+        .micon1 {
+        
+    width: 25px !important;
+    height: 25px !important;
+    cursor: pointer;
+    margin-top: 135px;
+    
+    } 
+    .micon2 {
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        margin-right: 20px;
+        margin-top: 135px;
+        
+        }   
+        .micon3 {
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 125px;
+        margin-left: 50px;
+        
+        }
+        .micon4{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 5px;
+        margin-bottom: 20px;
+        margin-left: 15px;
+        
+        }
+        .micon5{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 85px;
+        margin-right: 50px;
+        
+        }
+        .micon6{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 22px;
+        margin-left: 240px;
+        
+        }
+        .micon7{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 230px;
+        
+        }
+        .micon8{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 195px;
+        
+        }
+        .micon9{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon10{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon11{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon12{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon13{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon14{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon15{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon16{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon17{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon18{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon19{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon20{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon21{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon22{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon23{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon24{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon25{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon26{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+
+        .micon27{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon28{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon29{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 26px;
+        margin-left: 25px;
+        
+        }
+        .micon30{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 56px;
+        margin-left: 105px;
+        
+        }
+        .micon31{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 56px;
+        margin-left: 55px;
+        
+        }
+        .micon32{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 56px;
+        margin-left: 55px;
+        
+        }
+        .micon33{
+        
+        width: 25px !important;
+        height: 25px !important;
+        cursor: pointer;
+        
+        margin-top: 56px;
+        margin-left: 55px;
+        
+        }
+        .column{
+            display: flex;
+            flex-direction: row;
+        }
+        .column1{
+            display: flex;
+            flex-direction: column;
+        }
+        .row{
+            display: flex;
+            flex-direction: row;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="printPages()" class="print-button">Print Pages</button>
+
+    <!-- Page 1 with Image -->
+    <div class="page">
+        
+        <div class="page1">
+           
+            <div class="pagecolumn1">
+                <input type="text" class="input-box1" placeholder="Enter text here">
+                <img src="microphone.png" id="mic1" class="micon1" onclick="startRecognition()">
+
+                <input type="text" class="input-box2" placeholder="Enter text here">
+                <img src="microphone.png" id="mic2" class="micon2" onclick="startRecognition2()">
+
+            </div>
+            
+            <img src="microphone.png" id="mic3" class="micon3" onclick="startRecognition3()">  
+            <textarea class="textarea-box" placeholder="Enter text here..." ></textarea>
+            
+            <textarea class="textarea-box1" placeholder="Enter text here..." ></textarea>
+            <img src="microphone.png" id="mic4"class="micon4" onclick="startRecognition4()"> 
+           <div class="row">
+            <textarea class="textarea-box2" placeholder="Enter text here..." ></textarea>
+            <img src="microphone.png" id="mic5"class="micon5" onclick="startRecognition5()"> 
+        </div>
+        <div class="pagecolumn2">
+            <img src="microphone.png" id="mic6"class="micon6" onclick="startRecognition6()"> 
+            <img src="microphone.png" id="mic7"class="micon7" onclick="startRecognition7()"> 
+            <img src="microphone.png" id="mic8"class="micon8" onclick="startRecognition8()"> 
+        </div>
+            <div class="pagecolumn2">
+                <textarea class="textarea-box3" placeholder="Enter text here..." ></textarea>
+                <textarea class="textarea-box4" placeholder="Enter text here..." ></textarea>
+                <textarea class="textarea-box5" placeholder="Enter text here..." ></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2 with Text -->
+    <div class="page">
+        <div class="page2">
+            <div class="column">
+
+            </div>  
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox">
+                <input type="checkbox" class="styled-checkbox2">
+                <input type="checkbox" class="styled-checkbox3">
+                <input type="checkbox" class="styled-checkbox4">
+            </div>
+            <div class="row">
+                <textarea class="textarea-boxp1" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic9"class="micon9" onclick="startRecognition9()"> 
+            </div>
+            
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox5">
+                <input type="checkbox" class="styled-checkbox6">
+                <input type="checkbox" class="styled-checkbox7">
+                <input type="checkbox" class="styled-checkbox8">
+            </div>
+            <div class="row">
+                <textarea class="textarea-boxp2" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic10"class="micon10" onclick="startRecognition10()"> 
+            </div>
+           
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox9">
+                <input type="checkbox" class="styled-checkbox10">
+                <input type="checkbox" class="styled-checkbox11">
+                <input type="checkbox" class="styled-checkbox12">
+            </div>
+            <div class="row">
+                <textarea class="textarea-boxp3" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic11"class="micon11" onclick="startRecognition11()"> 
+            </div>
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox13">
+                <input type="checkbox" class="styled-checkbox14">
+                <input type="checkbox" class="styled-checkbox15">
+                <input type="checkbox" class="styled-checkbox16">
+            </div>
+            <div class="row">
+                <textarea class="textarea-boxp4" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic12"class="micon12" onclick="startRecognition12()"> 
+            </div>
+         </div>
+         </div>
+    </div>
+
+    <!-- Page 3 with Text -->
+    <div class="page">
+        <div class="page3">  
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox">
+                <input type="checkbox" class="styled-checkbox2">
+                <input type="checkbox" class="styled-checkbox3">
+                <input type="checkbox" class="styled-checkbox4">
+            </div>
+            <div class="row">
+                <textarea class="textarea-3boxp5" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic13"class="micon13" onclick="startRecognition13()"> 
+            </div><div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox5">
+                <input type="checkbox" class="styled-checkbox6">
+                <input type="checkbox" class="styled-checkbox7">
+                <input type="checkbox" class="styled-checkbox8">
+            </div>
+            <div class="row">
+                <textarea class="textarea-3boxp6" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic14"class="micon14" onclick="startRecognition14()"> 
+            </div>
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox9">
+                <input type="checkbox" class="styled-checkbox10">
+                <input type="checkbox" class="styled-checkbox11">
+                <input type="checkbox" class="styled-checkbox12">
+            </div>
+            <div class="row">
+                <textarea class="textarea-3boxp7" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic15"class="micon15" onclick="startRecognition15()"> 
+            </div>
+            <div class="pagecolumn1">
+                <input type="checkbox" class="styled-checkbox13">
+                <input type="checkbox" class="styled-checkbox14">
+                <input type="checkbox" class="styled-checkbox15">
+                <input type="checkbox" class="styled-checkbox16">
+            </div>
+            <div class="row">
+                <textarea class="textarea-3boxp8" placeholder="Enter text here..." ></textarea>
+                <img src="microphone.png" id="mic16"class="micon16" onclick="startRecognition16()"> 
+            </div>
+         </div></div>
+
+         <div class="page">
+            <div class="page4">  
+                <div class="pagecolumn1">
+                    <input type="checkbox" class="styled-checkbox">
+                    <input type="checkbox" class="styled-checkbox2">
+                    <input type="checkbox" class="styled-checkbox3">
+                    <input type="checkbox" class="styled-checkbox4">
+                </div>
+                <div class="row">
+                    <textarea class="textarea-4boxp1" placeholder="Enter text here..." ></textarea>
+                    <img src="microphone.png" id="mic17"class="micon17" onclick="startRecognition17()"> 
+                </div>
+                <div class="pagecolumn1">
+                    <input type="checkbox" class="styled-checkbox5">
+                    <input type="checkbox" class="styled-checkbox6">
+                    <input type="checkbox" class="styled-checkbox7">
+                    <input type="checkbox" class="styled-checkbox8">
+                </div>
+                <div class="row">
+                    <textarea class="textarea-4boxp2" placeholder="Enter text here..." ></textarea>
+                    <img src="microphone.png" id="mic18"class="micon18" onclick="startRecognition18()"> 
+                </div> <div class="pagecolumn1">
+                    <input type="checkbox" class="styled-checkbox9">
+                    <input type="checkbox" class="styled-checkbox10">
+                    <input type="checkbox" class="styled-checkbox11">
+                    <input type="checkbox" class="styled-checkbox12">
+                </div>
+                <div class="row">
+                    <textarea class="textarea-4boxp3" placeholder="Enter text here..." ></textarea>
+                    <img src="microphone.png" id="mic19"class="micon19" onclick="startRecognition19()"> 
+                </div><div class="pagecolumn1">
+                    <input type="checkbox" class="styled-checkbox13">
+                    <input type="checkbox" class="styled-checkbox14">
+                    <input type="checkbox" class="styled-checkbox15">
+                    <input type="checkbox" class="styled-checkbox16">
+                </div>
+                <div class="row">
+                    <textarea class="textarea-4boxp4" placeholder="Enter text here..." ></textarea>
+                    <img src="microphone.png" id="mic20"class="micon20" onclick="startRecognition20()"> 
+                </div>
+             </div></div>
+            
+             <div class="page">
+                <div class="page5"> 
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox17">
+                        <input type="checkbox" class="styled-checkbox18">
+                        <input type="checkbox" class="styled-checkbox19">
+                        <input type="checkbox" class="styled-checkbox20">
+                    </div>
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox21">
+                        <input type="checkbox" class="styled-checkbox22">
+                        <input type="checkbox" class="styled-checkbox23">
+                        <input type="checkbox" class="styled-checkbox24">
+                    </div>
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox25">
+                        <input type="checkbox" class="styled-checkbox26">
+                        <input type="checkbox" class="styled-checkbox27">
+                        <input type="checkbox" class="styled-checkbox28">
+                    </div>
+                    <div>
+                        <textarea class="textarea-5boxp1" placeholder="Enter text here..." ></textarea>
+                        <img src="microphone.png" id="mic21"class="micon21" onclick="startRecognition21()">
+                    </div>
+                    
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox29">
+                        <input type="checkbox" class="styled-checkbox30">
+                        <input type="checkbox" class="styled-checkbox31">
+                        <input type="checkbox" class="styled-checkbox32">
+                    </div>
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox33">
+                        <input type="checkbox" class="styled-checkbox34">
+                        <input type="checkbox" class="styled-checkbox35">
+                        <input type="checkbox" class="styled-checkbox36">
+                    </div>
+                    <div class="pagecolumn1">
+                        <input type="checkbox" class="styled-checkbox37">
+                        <input type="checkbox" class="styled-checkbox38">
+                        <input type="checkbox" class="styled-checkbox39">
+                        <input type="checkbox" class="styled-checkbox40">
+                    </div>
+                    <div>
+                        <textarea class="textarea-5boxp2" placeholder="Enter text here..." ></textarea>
+                        <img src="microphone.png" id="mic22"class="micon22" onclick="startRecognition22()">
+                    </div>
+                </div>
+                </div>
+                <div class="page">
+                    <div class="page6"> 
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox17">
+                            <input type="checkbox" class="styled-checkbox18">
+                            <input type="checkbox" class="styled-checkbox19">
+                            <input type="checkbox" class="styled-checkbox20">
+                        </div>
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox21">
+                            <input type="checkbox" class="styled-checkbox22">
+                            <input type="checkbox" class="styled-checkbox23">
+                            <input type="checkbox" class="styled-checkbox24">
+                        </div>
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox25">
+                            <input type="checkbox" class="styled-checkbox26">
+                            <input type="checkbox" class="styled-checkbox27">
+                            <input type="checkbox" class="styled-checkbox28">
+                        </div>
+                        <div>
+                            <textarea class="textarea-6boxp1" placeholder="Enter text here..." ></textarea>
+                            <img src="microphone.png" id="mic23"class="micon23" onclick="startRecognition23()">
+                        </div>
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox29">
+                            <input type="checkbox" class="styled-checkbox30">
+                            <input type="checkbox" class="styled-checkbox31">
+                            <input type="checkbox" class="styled-checkbox32">
+                        </div>
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox33">
+                            <input type="checkbox" class="styled-checkbox34">
+                            <input type="checkbox" class="styled-checkbox35">
+                            <input type="checkbox" class="styled-checkbox36">
+                        </div>
+                        <div class="pagecolumn1">
+                            <input type="checkbox" class="styled-checkbox37">
+                            <input type="checkbox" class="styled-checkbox38">
+                            <input type="checkbox" class="styled-checkbox39">
+                            <input type="checkbox" class="styled-checkbox40">
+                        </div>
+                        <div>
+                            <textarea class="textarea-6boxp2" placeholder="Enter text here..." ></textarea>
+                            <img src="microphone.png" id="mic24"class="micon24" onclick="startRecognition24()">
+                        </div> </div>
+                    </div>
+                    <div class="page">
+                        <div class="page7"> 
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox17">
+                                <input type="checkbox" class="styled-checkbox18">
+                                <input type="checkbox" class="styled-checkbox19">
+                                <input type="checkbox" class="styled-checkbox20">
+                            </div>
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox21">
+                                <input type="checkbox" class="styled-checkbox22">
+                                <input type="checkbox" class="styled-checkbox23">
+                                <input type="checkbox" class="styled-checkbox24">
+                            </div>
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox25">
+                                <input type="checkbox" class="styled-checkbox26">
+                                <input type="checkbox" class="styled-checkbox27">
+                                <input type="checkbox" class="styled-checkbox28">
+                            </div>
+                            <div class="row">
+                                <textarea class="textarea-7boxp1" placeholder="Enter text here..." ></textarea>
+                                <img src="microphone.png" id="mic25"class="micon25" onclick="startRecognition25()">
+                    
+                            </div>
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox29">
+                                <input type="checkbox" class="styled-checkbox30">
+                                <input type="checkbox" class="styled-checkbox31">
+                                <input type="checkbox" class="styled-checkbox32">
+                            </div>
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox33">
+                                <input type="checkbox" class="styled-checkbox34">
+                                <input type="checkbox" class="styled-checkbox35">
+                                <input type="checkbox" class="styled-checkbox36">
+                            </div>
+                            <div class="pagecolumn1">
+                                <input type="checkbox" class="styled-checkbox37">
+                                <input type="checkbox" class="styled-checkbox38">
+                                <input type="checkbox" class="styled-checkbox39">
+                                <input type="checkbox" class="styled-checkbox40">
+                            </div>
+                            <div class="row">
+                                <textarea class="textarea-7boxp2" placeholder="Enter text here..." ></textarea>
+                                <img src="microphone.png" id="mic26"class="micon26" onclick="startRecognition26()">
+                    
+                            </div> </div>
+                        </div>
+                        <div class="page">
+                            <div class="page8"> 
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox17">
+                                    <input type="checkbox" class="styled-checkbox18">
+                                    <input type="checkbox" class="styled-checkbox19">
+                                    <input type="checkbox" class="styled-checkbox20">
+                                </div>
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox21">
+                                    <input type="checkbox" class="styled-checkbox22">
+                                    <input type="checkbox" class="styled-checkbox23">
+                                    <input type="checkbox" class="styled-checkbox24">
+                                </div>
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox25">
+                                    <input type="checkbox" class="styled-checkbox26">
+                                    <input type="checkbox" class="styled-checkbox27">
+                                    <input type="checkbox" class="styled-checkbox28">
+                                </div>
+                               <div class="row">
+                                <textarea class="textarea-8boxp1" placeholder="Enter text here..." ></textarea>
+                             
+                                <img src="microphone.png" id="mic27"class="micon27" onclick="startRecognition27()">
+                    
+                               </div>
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox29">
+                                    <input type="checkbox" class="styled-checkbox30">
+                                    <input type="checkbox" class="styled-checkbox31">
+                                    <input type="checkbox" class="styled-checkbox32">
+                                </div>
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox33">
+                                    <input type="checkbox" class="styled-checkbox34">
+                                    <input type="checkbox" class="styled-checkbox35">
+                                    <input type="checkbox" class="styled-checkbox36">
+                                </div>
+                                <div class="pagecolumn1">
+                                    <input type="checkbox" class="styled-checkbox37">
+                                    <input type="checkbox" class="styled-checkbox38">
+                                    <input type="checkbox" class="styled-checkbox39">
+                                    <input type="checkbox" class="styled-checkbox40">
+                                </div>
+                                <div class="row">
+                                <textarea class="textarea-8boxp2" placeholder="Enter text here..." ></textarea>
+                             
+                                <img src="microphone.png" id="mic28"class="micon28" onclick="startRecognition28()">
+                    
+                               </div>  </div>
+                            </div>
+                            <div class="page">
+                                <div class="page9"> 
+                                    <div class="pagecolumn1">
+                                        <input type="checkbox" class="styled-checkbox17">
+                                        <input type="checkbox" class="styled-checkbox18">
+                                        <input type="checkbox" class="styled-checkbox19">
+                                        <input type="checkbox" class="styled-checkbox20">
+                                    </div>
+                                    <div class="pagecolumn1">
+                                        <input type="checkbox" class="styled-checkbox21">
+                                        <input type="checkbox" class="styled-checkbox22">
+                                        <input type="checkbox" class="styled-checkbox23">
+                                        <input type="checkbox" class="styled-checkbox24">
+                                    </div>
+                                    <div class="pagecolumn1">
+                                        <input type="checkbox" class="styled-checkbox25">
+                                        <input type="checkbox" class="styled-checkbox26">
+                                        <input type="checkbox" class="styled-checkbox27">
+                                        <input type="checkbox" class="styled-checkbox28">
+                                    </div>
+                                    <div class="row">
+                                        <textarea class="textarea-9boxp1" placeholder="Enter text here..." ></textarea>
+                                        <img src="microphone.png" id="mic29"class="micon29" onclick="startRecognition29()">
+                                       </div> 
+                                       <div class="pagecolumn1">
+                                        <input type="checkbox" class="styled1">
+                                        <input type="checkbox" class="styled2">
+                                        </div>
+                                        <div class="pagecolumn1">
+                                            <input type="checkbox" class="styled3">
+                                            <input type="checkbox" class="styled4">
+                                            </div>
+                                            <div class="pagecolumn1">
+                                                <input type="checkbox" class="styled5">
+                                                <input type="checkbox" class="styled6">
+                                                </div>
+                                                <div class="pagecolumn1">
+                                                    <input type="checkbox" class="styled5">
+                                                    <input type="checkbox" class="styled6">
+                                                    </div>
+                                                    <div class="pagecolumn1">
+                                                        <input type="checkbox" class="styled5">
+                                                        <input type="checkbox" class="styled6">
+                                                        </div>
+                                                        <div class="pagecolumn1">
+                                                            <input type="checkbox" class="styled5">
+                                                            <input type="checkbox" class="styled6">
+                                                            </div>
+                                                            <div class="pagecolumn1">
+                                                                <input type="checkbox" class="styled5">
+                                                                <input type="checkbox" class="styled6">
+                                                                </div> <div class="pagecolumn1">
+                                                                    <input type="checkbox" class="styled5">
+                                                                    <input type="checkbox" class="styled6">
+                                                                    </div>
+                                                                    <div class="pagecolumn1">
+                                                                        <input type="checkbox" class="styled5">
+                                                                        <input type="checkbox" class="styled6">
+                                                                        </div>  </div>
+                                       
+                               </div>
+                               
+                               </div>
+                                    
+                                                
+                                </div>
+                                
+                                </div>
+                                <div class="page">
+                                    <div class="page10"> 
+                                        <textarea class="textareaname" placeholder="Enter text here..." ></textarea>
+                                        <input type="text" class="inputname1" placeholder="Enter text here">
+                                        <input type="text" class="inputname2" placeholder="Enter text here">
+                                    </div>
+                                    </div>
+
+                                    <div class="page">
+                                        <div class="page11">
+                                            <textarea class="textarea-list" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list3" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                                            <textarea class="textarea-list2" placeholder="Enter text here..." ></textarea>
+                           
+                                             </div>
+                                        </div>
+
+                                        <div class="page">
+                                            <div class="page12">
+                                                
+                                                <div class="pagecolumn2">
+                                                    <div class="column1">
+                                                        <img src="microphone.png" id="mic30"class="micon30" onclick="startRecognition30()">
+                                      
+                                                        <textarea class="textarea-12box1" placeholder="Enter text here..." ></textarea>
+                                                   
+                                                      
+                                                    </div>
+                                                <div class="column1">
+                                                    <img src="microphone.png" id="mic31"class="micon31" onclick="startRecognition31()">
+                                      
+                                                    <textarea class="textarea-12box2" placeholder="Enter text here..." ></textarea>
+                                                    
+                                                   
+                                                    </div>
+                                                    <div class="column1">
+                                                        
+                                                        <img src="microphone.png" id="mic32"class="micon32" onclick="startRecognition32()">
+                                          
+                                                        <textarea class="textarea-12box3" placeholder="Enter text here..." ></textarea>
+                                                     
+                                                      
+                                                        </div> 
+                                                        <div class="column1">
+                                                            <img src="microphone.png" id="mic33"class="micon33" onclick="startRecognition33()">
+                                              
+                                                            <textarea class="textarea-12box4" placeholder="Enter text here..." ></textarea>
+                                                
+                                                           
+                                                            </div> 
+                                                    
+                                                </div>
+                                            </div>
+                                            </div>
+    <script>
+        function printPages() {
+            document.getElementById("mic1").style.display = "none";
+            document.getElementById("mic2").style.display = "none";
+            document.getElementById("mic3").style.display = "none";
+            document.getElementById("mic4").style.display = "none";
+            document.getElementById("mic5").style.display = "none";
+            document.getElementById("mic6").style.display = "none";
+            document.getElementById("mic7").style.display = "none";
+            document.getElementById("mic8").style.display = "none";
+            document.getElementById("mic9").style.display = "none";
+            document.getElementById("mic10").style.display = "none";
+            document.getElementById("mic11").style.display = "none";
+            document.getElementById("mic12").style.display = "none";
+            document.getElementById("mic13").style.display = "none";
+            document.getElementById("mic14").style.display = "none";
+            document.getElementById("mic15").style.display = "none";
+            document.getElementById("mic16").style.display = "none";
+            document.getElementById("mic17").style.display = "none";
+            document.getElementById("mic18").style.display = "none";
+            document.getElementById("mic19").style.display = "none";
+            document.getElementById("mic20").style.display = "none";
+            document.getElementById("mic21").style.display = "none";
+            document.getElementById("mic22").style.display = "none";
+            document.getElementById("mic23").style.display = "none";
+            document.getElementById("mic24").style.display = "none";
+            document.getElementById("mic25").style.display = "none";
+            document.getElementById("mic26").style.display = "none";
+            document.getElementById("mic27").style.display = "none";
+            document.getElementById("mic28").style.display = "none";
+            document.getElementById("mic29").style.display = "none";
+            document.getElementById("mic30").style.display = "none";
+            document.getElementById("mic31").style.display = "none";
+            document.getElementById("mic32").style.display = "none";
+            document.getElementById("mic33").style.display = "none";
+            window.print();
+        }
+    
+        function startRecognition() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.input-box1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition2() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.input-box2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    
+    function startRecognition3() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition4() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition5() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition6() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box3').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition7() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box4').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition8() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition9() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition10() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-boxp3').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition11() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-boxp4').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition12() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-box5').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition13() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-3boxp5').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    } function startRecognition14() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-3boxp6').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    } function startRecognition15() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-3boxp7').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    } function startRecognition16() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-3boxp8').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition17() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-4boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition18() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-4boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition19() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-4boxp3').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition20() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-4boxp4').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition21() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-5boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition22() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-5boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition23() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-6boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition24() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-6boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition25() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-7boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition26() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-7boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition27() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-8boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition28() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-8boxp2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+    function startRecognition29() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-9boxp1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition30() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-12box1').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition31() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-12box2').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition32() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-12box3').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    function startRecognition33() {
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'ta-IN'; // Set language to Tamil
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                console.log("Voice recognition started. Speak now...");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.querySelector('.textarea-12box4').value = transcript; // Update the input with Tamil text
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Error in recognition:", event.error);
+            };
+
+            recognition.onend = () => {
+                console.log("Voice recognition ended.");
+            };
+
+            recognition.start();
+        } else {
+            alert("Speech recognition is not supported in this browser.");
+        }
+    }
+
+    </script>
+</body>
+</html>

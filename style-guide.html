@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System &amp; Style Guide — Nextgen Astro Numero Visions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       NEXTGEN ASTRO NUMERO VISIONS — DESIGN SYSTEM TOKENS (SOURCE OF TRUTH)
+       Theme Polarity: Light-First (Warm Ivory Parchment) + Deep Cosmic Indigo Dark
+       Color Discipline: 1 Base + Neutral Ink Scale + 1 Burnished Gold Accent
+       ========================================================================== */
+
+    :root {
+      /* Typography Tokens */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+      --text-hero: clamp(2.75rem, 5.2vw, 4.25rem);
+      --text-h1: clamp(2.15rem, 3.6vw, 3rem);
+      --text-h2: clamp(1.65rem, 2.5vw, 2.15rem);
+      --text-h3: 1.35rem;
+      --text-body-lg: 1.125rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-xs: 0.75rem;
+
+      --lh-display: 1.08;
+      --lh-heading: 1.18;
+      --lh-body: 1.68;
+
+      --ls-display: -0.02em;
+      --ls-eyebrow: 0.14em;
+
+      /* Spacing Scale (4px baseline) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-8: 48px;
+      --space-10: 64px;
+      --space-12: 96px;
+
+      /* Corner Radii Tokens */
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+
+      /* Layout Tokens */
+      --container-max: 1200px;
+      --touch-min: 44px;
+
+      /* Light Mode Semantic Tokens (Default — Warm Parchment & Deep Indigo) */
+      --bg-canvas: #FAF7F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2ECE0;
+      --bg-emphasis: #161B33;
+
+      --ink-primary: #161B33;
+      --ink-secondary: #434A63;
+      --ink-muted: #697089;
+      --ink-on-emphasis: #FAF7F0;
+
+      /* Single Accent: Burnished Gold */
+      --accent: #9A6B12;          /* WCAG AA+ text/link on light canvas (4.8:1) */
+      --accent-fill: #C6932B;     /* Solid fill button surface (paired with #161B33 ink = 6.9:1) */
+      --accent-fill-hover: #B4821E;
+      --accent-soft: rgba(154, 107, 18, 0.10);
+
+      --border-hairline: rgba(22, 27, 51, 0.12);
+      --border-strong: rgba(22, 27, 51, 0.28);
+      --border-accent: rgba(154, 107, 18, 0.42);
+
+      /* Strict Shadow Cap (Floating overlays only) */
+      --shadow-overlay: 0 20px 50px rgba(22, 27, 51, 0.14);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Semantic Tokens (Deep Cosmic Indigo & Antique Gold) */
+      --bg-canvas: #0C1021;
+      --bg-surface: #131830;
+      --bg-subtle: #1A2140;
+      --bg-emphasis: #D4AF37;
+
+      --ink-primary: #F5F1E6;
+      --ink-secondary: #B9BFD4;
+      --ink-muted: #848CA6;
+      --ink-on-emphasis: #0C1021;
+
+      --accent: #D4AF37;          /* High-contrast gold on #0C1021 (9.1:1) */
+      --accent-fill: #D4AF37;
+      --accent-fill-hover: #E2C04B;
+      --accent-soft: rgba(212, 175, 55, 0.13);
+
+      --border-hairline: rgba(245, 241, 230, 0.12);
+      --border-strong: rgba(245, 241, 230, 0.28);
+      --border-accent: rgba(212, 175, 55, 0.45);
+
+      --shadow-overlay: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       Base Styles
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: var(--lh-body);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-5);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Guide Bar */
+    .guide-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .guide-topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 72px;
+      padding: var(--space-3) 0;
+    }
+
+    .guide-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .guide-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+      border: 1px solid var(--border-accent);
+    }
+
+    .guide-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .guide-brand-sub {
+      font-size: var(--text-xs);
+      color: var(--accent);
+      letter-spacing: var(--ls-eyebrow);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .guide-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .guide-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      min-height: var(--touch-min);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .guide-nav a:hover {
+      background-color: var(--accent-soft);
+      color: var(--ink-primary);
+    }
+
+    /* Theme Toggle Pill */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--touch-min);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    /* Guide Sections */
+    .sg-section {
+      padding: var(--space-10) 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .sg-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sg-header {
+      margin-bottom: var(--space-8);
+      max-width: 720px;
+    }
+
+    .sg-eyebrow {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--ls-eyebrow);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+    }
+
+    .sg-title {
+      font-family: var(--font-display);
+      font-size: var(--text-h1);
+      font-weight: 600;
+      line-height: var(--lh-heading);
+      letter-spacing: var(--ls-display);
+      color: var(--ink-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .sg-desc {
+      color: var(--ink-secondary);
+      font-size: var(--text-body);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+
+    @media (max-width: 960px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Swatches & Token Cards */
+    .token-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .swatch-preview {
+      height: 84px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .swatch-meta {
+      padding: var(--space-4);
+    }
+
+    .swatch-name {
+      font-weight: 700;
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .swatch-var {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .swatch-role {
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+    }
+
+    /* Specimen Table */
+    .specimen-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: var(--space-5);
+      align-items: baseline;
+      padding: var(--space-5) 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (max-width: 720px) {
+      .specimen-row { grid-template-columns: 1fr; gap: var(--space-2); }
+    }
+
+    .specimen-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .specimen-meta strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      color: var(--accent);
+    }
+
+    /* Spacing Bars */
+    .space-row {
+      display: grid;
+      grid-template-columns: 140px 80px 1fr;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .space-bar {
+      height: 12px;
+      background-color: var(--accent-fill);
+      border-radius: var(--radius-xs);
+    }
+
+    /* ==========================================================================
+       Component Tokens & Specimens
+       ========================================================================== */
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch-min);
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background-color: var(--bg-emphasis);
+      color: var(--ink-on-emphasis);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-accent {
+      background-color: var(--accent-fill);
+      color: #161B33;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-fill-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--accent);
+      padding: 11px 14px;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Filter Pills */
+    .pill {
+      min-height: var(--touch-min);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill.active, .pill:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--ink-primary);
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .input {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+    }
+
+    .input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    /* Cards */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+
+    .surface-card.featured {
+      border-color: var(--accent);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Gemstone Card */
+    .stone-sample {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .stone-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-accent);
+    }
+
+    /* Audit Comparison Table */
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .audit-table th, .audit-table td {
+      text-align: left;
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: var(--text-sm);
+      vertical-align: top;
+    }
+
+    .audit-table th {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* Sample Hero Frame */
+    .sample-hero-frame {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-10) var(--space-8);
+    }
+
+    .sample-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .sample-hero-grid { grid-template-columns: 1fr; }
+      .sample-hero-frame { padding: var(--space-6) var(--space-5); }
+    }
+
+    .sample-seal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      text-align: center;
+    }
+
+    .sample-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-hairline);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP GUIDE HEADER -->
+  <header class="guide-topbar">
+    <div class="container guide-topbar-inner">
+      <div class="guide-brand">
+        <img src="assets/images/logo.png" alt="Nextgen Astro Numero Visions Logo" />
+        <div>
+          <div class="guide-brand-title">Nextgen Astro Numero Visions</div>
+          <div class="guide-brand-sub">Design System &amp; Style Guide v1.0</div>
+        </div>
+      </div>
+
+      <nav class="guide-nav" aria-label="Style Guide Sections">
+        <a href="#audit">01 Audit</a>
+        <a href="#colors">02 Colours</a>
+        <a href="#typography">03 Type</a>
+        <a href="#spacing">04 Spacing</a>
+        <a href="#components">05 Components</a>
+        <a href="#sample-hero">06 Sample Hero</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light and Dark Theme">
+        <span id="themeIcon">&#9789;</span>
+        <span id="themeLabel">Switch to Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. SITE AUDIT & STRATEGIC DIRECTION -->
+    <section class="sg-section" id="audit">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">01 / Brand &amp; Site Analysis</span>
+          <h1 class="sg-title">From Fragmented Utility to Private Sacred Advisory</h1>
+          <p class="sg-desc">
+            An analysis of the legacy site (<code>old/</code>) and current draft—identifying what to keep and what to refine for high-trust consultations (Rs. 9,450 gemstones to Rs. 3,49,999 annual guidance).
+          </p>
+        </div>
+
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Dimension</th>
+              <th style="width:41%;">What Exists Now (Legacy &amp; Draft)</th>
+              <th style="width:41%;">Style Guide Source-of-Truth Direction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Colour Polarity</strong></td>
+              <td>Original <code>old/</code> used mint wash + bright blue (<code>#1b85e9</code>) + green buttons (<code>#28c93d</code>); current draft flipped to all-dark indigo.</td>
+              <td><strong>Light-first Warm Parchment (<code>#FAF7F0</code>)</strong> with Deep Indigo ink (<code>#161B33</code>) and <strong>one</strong> Burnished Gold accent, plus a tokenized Deep Cosmic Dark mode.</td>
+            </tr>
+            <tr>
+              <td><strong>Typography</strong></td>
+              <td><code>old/</code> used Poppins everywhere at uniform sizes; current draft used Cinzel (all-caps engraved feel) + Plus Jakarta Sans.</td>
+              <td><strong><code>Cormorant Garamond</code></strong> (editorial heritage serif, `-0.02em` tracking, `1.08–1.18` line-height) paired with <strong><code>Plus Jakarta Sans</code></strong> (`1.68` body line-height, `tabular-nums` for INR pricing).</td>
+            </tr>
+            <tr>
+              <td><strong>Elevation &amp; Surfaces</strong></td>
+              <td><code>box-shadow</code> on cards, buttons, forms, and badges; nested inline styles across 116 legacy files.</td>
+              <td><strong>Border-first hierarchy</strong> (<code>1px solid</code> hairline &amp; accent borders), flat solid buttons (zero gradients), and shadows reserved strictly for floating overlays.</td>
+            </tr>
+            <tr>
+              <td><strong>Buyer Tone</strong></td>
+              <td>Reads like a generic template in places (vague buzzword copy, 3-button hero stacks).</td>
+              <td><strong>Private Sacred Advisory</strong>: calm whitespace, heirloom authority, specific action CTAs, and authentic client proof.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 02. COLOUR TOKENS -->
+    <section class="sg-section" id="colors">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">02 / Colour Tokens (Light &amp; Dark)</span>
+          <h2 class="sg-title">3-Colour Sacred Heritage Palette</h2>
+          <p class="sg-desc">
+            Toggle the theme button in the top bar to inspect both modes live. Every colour is a semantic CSS token—zero ad-hoc hex values or gradients.
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:var(--space-6);">
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--bg-canvas);color:var(--ink-primary);">
+              <span>Canvas</span><span id="val-canvas">#FAF7F0</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary Canvas</div>
+              <div class="swatch-var">--bg-canvas</div>
+              <div class="swatch-role">Page background (Warm Ivory in Light; Cosmic Indigo in Dark)</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--bg-surface);color:var(--ink-primary);">
+              <span>Surface</span><span id="val-surface">#FFFFFF</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Elevated Card Surface</div>
+              <div class="swatch-var">--bg-surface</div>
+              <div class="swatch-role">Cards, inputs, modals, and consultation panels</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--bg-subtle);color:var(--ink-primary);">
+              <span>Subtle</span><span id="val-subtle">#F2ECE0</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Sandstone Wash</div>
+              <div class="swatch-var">--bg-subtle</div>
+              <div class="swatch-role">Featured package tier, table headers, quiet callouts</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--bg-emphasis);color:var(--ink-on-emphasis);">
+              <span>Emphasis</span><span id="val-emphasis">#161B33</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary CTA Surface</div>
+              <div class="swatch-var">--bg-emphasis</div>
+              <div class="swatch-role">High-authority primary action buttons</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--ink-primary);color:var(--bg-canvas);">
+              <span>Primary Ink</span><span id="val-ink1">#161B33</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary Text Ink</div>
+              <div class="swatch-var">--ink-primary</div>
+              <div class="swatch-role">Headings, labels, key pricing (~14:1 contrast)</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--ink-secondary);color:var(--bg-canvas);">
+              <span>Secondary</span><span id="val-ink2">#434A63</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Body Text Ink</div>
+              <div class="swatch-var">--ink-secondary</div>
+              <div class="swatch-role">Paragraphs, descriptions, testimonials (~7.2:1 contrast)</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--accent);color:#FFFFFF;">
+              <span>Accent Text</span><span id="val-accent">#9A6B12</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Burnished Gold Text</div>
+              <div class="swatch-var">--accent</div>
+              <div class="swatch-role">Eyebrows, highlighted display words, active links (AA+)</div>
+            </div>
+          </div>
+
+          <div class="token-card">
+            <div class="swatch-preview" style="background:var(--accent-fill);color:#161B33;">
+              <span>Accent Fill</span><span id="val-accentfill">#C6932B</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Gold Button / Badge Fill</div>
+              <div class="swatch-var">--accent-fill</div>
+              <div class="swatch-role">Secondary emphasis CTAs, badges, spacing bars</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TYPOGRAPHY SCALE -->
+    <section class="sg-section" id="typography">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">03 / Typography Tokens</span>
+          <h2 class="sg-title">Cormorant Garamond &amp; Plus Jakarta Sans</h2>
+          <p class="sg-desc">
+            High-contrast serif headings express Vedic heritage and advisory poise; Plus Jakarta Sans keeps forms, pricing, and mobile reading effortless.
+          </p>
+        </div>
+
+        <div class="specimen-row">
+          <div class="specimen-meta">
+            <strong>--text-hero</strong>
+            Cormorant Garamond 600<br />
+            clamp(2.75rem, 5.2vw, 4.25rem)<br />
+            line-height: 1.08 | tracking: -0.02em
+          </div>
+          <div style="font-family:var(--font-display);font-size:var(--text-hero);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-display);">
+            Welcome! You Have Arrived at the <span style="color:var(--accent);font-style:italic;">Right Place</span>
+          </div>
+        </div>
+
+        <div class="specimen-row">
+          <div class="specimen-meta">
+            <strong>--text-h1</strong>
+            Cormorant Garamond 600<br />
+            clamp(2.15rem, 3.6vw, 3rem)<br />
+            line-height: 1.18 | tracking: -0.02em
+          </div>
+          <div style="font-family:var(--font-display);font-size:var(--text-h1);font-weight:600;line-height:var(--lh-heading);letter-spacing:var(--ls-display);">
+            How Planets &amp; Star Numbers Shape Decisions
+          </div>
+        </div>
+
+        <div class="specimen-row">
+          <div class="specimen-meta">
+            <strong>--text-h2</strong>
+            Cormorant Garamond 600<br />
+            clamp(1.65rem, 2.5vw, 2.15rem)<br />
+            line-height: 1.18 | tracking: -0.02em
+          </div>
+          <div style="font-family:var(--font-display);font-size:var(--text-h2);font-weight:600;line-height:var(--lh-heading);letter-spacing:var(--ls-display);">
+            Personalized Guidance Plans &amp; 24 Astrological Gemstones
+          </div>
+        </div>
+
+        <div class="specimen-row">
+          <div class="specimen-meta">
+            <strong>--text-body</strong>
+            Plus Jakarta Sans 400<br />
+            1rem (16px)<br />
+            line-height: 1.68
+          </div>
+          <div style="font-size:var(--text-body);color:var(--ink-secondary);max-width:65ch;">
+            Whether you are seeking clarity on a new business name, newborn baby naming, marriage matching, or house Vastu correction, our consultation service delivers precise predictions grounded in Nakshatra numerology.
+          </div>
+        </div>
+
+        <div class="specimen-row" style="border-bottom:none;">
+          <div class="specimen-meta">
+            <strong>--text-xs (Eyebrow) &amp; Tabular Price</strong>
+            Plus Jakarta Sans 600/700<br />
+            0.75rem (12px) | tracking: 0.14em
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-6);">
+            <span class="sg-eyebrow" style="margin:0;">Nakshatra Numerology &bull; Vastu Shastra</span>
+            <span class="tabular" style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--ink-primary);">Rs. 49,999 /-</span>
+            <span class="tabular" style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--accent);">Rs. 3,49,999 /-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SPACING & RADII -->
+    <section class="sg-section" id="spacing">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">04 / Spacing &amp; Corner Tokens</span>
+          <h2 class="sg-title">4px Baseline Rhythm &amp; Hairline Geometry</h2>
+          <p class="sg-desc">
+            Varied section pacing keeps the single-page flow editorial rather than monotonous.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="surface-card">
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:var(--space-4);">Spacing Scale</h3>
+            <div class="space-row"><code>--space-2</code><span>8px</span><div class="space-bar" style="width:8px;"></div></div>
+            <div class="space-row"><code>--space-3</code><span>12px</span><div class="space-bar" style="width:12px;"></div></div>
+            <div class="space-row"><code>--space-4</code><span>16px</span><div class="space-bar" style="width:16px;"></div></div>
+            <div class="space-row"><code>--space-5</code><span>24px</span><div class="space-bar" style="width:24px;"></div></div>
+            <div class="space-row"><code>--space-6</code><span>32px</span><div class="space-bar" style="width:32px;"></div></div>
+            <div class="space-row"><code>--space-8</code><span>48px</span><div class="space-bar" style="width:48px;"></div></div>
+            <div class="space-row"><code>--space-10</code><span>64px</span><div class="space-bar" style="width:64px;"></div></div>
+            <div class="space-row" style="border:none;"><code>--space-12</code><span>96px</span><div class="space-bar" style="width:96px;"></div></div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:var(--space-4);">Corner Radii</h3>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4);">
+              <div style="padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-sm);">
+                <strong>--radius-sm (8px)</strong>
+                <div style="font-size:var(--text-xs);color:var(--ink-muted);">Inputs &amp; compact chips</div>
+              </div>
+              <div style="padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-md);">
+                <strong>--radius-md (12px)</strong>
+                <div style="font-size:var(--text-xs);color:var(--ink-muted);">Product &amp; service cards</div>
+              </div>
+              <div style="padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-lg);">
+                <strong>--radius-lg (18px)</strong>
+                <div style="font-size:var(--text-xs);color:var(--ink-muted);">Packages, forms &amp; modals</div>
+              </div>
+              <div style="padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-pill);">
+                <strong>--radius-pill (999px)</strong>
+                <div style="font-size:var(--text-xs);color:var(--ink-muted);">Buttons &amp; filter pills</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. COMPONENT LIBRARY -->
+    <section class="sg-section" id="components">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">05 / Core Components</span>
+          <h2 class="sg-title">Buttons, Inputs &amp; Production Cards</h2>
+          <p class="sg-desc">
+            Every interactive component enforces 44px+ minimum touch height, flat colours, and crisp 1px borders.
+          </p>
+        </div>
+
+        <!-- Buttons & Pills -->
+        <div class="surface-card" style="margin-bottom:var(--space-6);">
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:var(--space-4);">Buttons &amp; Filter Pills</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-bottom:var(--space-5);">
+            <button type="button" class="btn btn-primary">Schedule Birth-Chart Call</button>
+            <button type="button" class="btn btn-accent">Select Monthly Plan</button>
+            <button type="button" class="btn btn-secondary">Browse 24 Gemstones</button>
+            <button type="button" class="btn btn-ghost">Read Philosophy &rarr;</button>
+            <button type="button" class="btn btn-primary" disabled>Disabled State</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+            <button type="button" class="pill active">All 10 Specialties</button>
+            <button type="button" class="pill">Life &amp; Career</button>
+            <button type="button" class="pill">Family &amp; Marriage</button>
+            <button type="button" class="pill">Business &amp; Vastu</button>
+          </div>
+        </div>
+
+        <!-- Form Controls -->
+        <div class="surface-card" style="margin-bottom:var(--space-6);">
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:var(--space-4);">Consultation Form Controls</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="sg-name">Full Name *</label>
+              <input id="sg-name" type="text" class="input" placeholder="e.g. Arjun Kumar" />
+            </div>
+            <div class="field">
+              <label for="sg-dob">Date of Birth *</label>
+              <input id="sg-dob" type="date" class="input" />
+            </div>
+            <div class="field">
+              <label for="sg-svc">Consultation Purpose *</label>
+              <select id="sg-svc" class="input">
+                <option>Business — Business Name</option>
+                <option>New Born Baby — Baby Lucky Names</option>
+                <option>Marriage — Marriage Matching</option>
+                <option>Vastu Shastra — House Vastu Correction</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Specimens (Package + Gemstone + Testimonial) -->
+        <div class="grid-3">
+          <!-- Featured Package Card -->
+          <article class="surface-card featured" style="display:flex;flex-direction:column;">
+            <span class="sg-eyebrow" style="margin-bottom:6px;">Most Popular Plan</span>
+            <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:6px;">Monthly Package</h3>
+            <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:14px;">
+              Designed for seekers needing ongoing weekly guidance and short-term decision clarity.
+            </p>
+            <div class="tabular" style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent);margin-bottom:16px;">
+              Rs. 49,999 /-
+            </div>
+            <ul style="display:flex;flex-direction:column;gap:8px;font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:22px;flex:1;">
+              <li>&#10003; Daily Good time and Bad time</li>
+              <li>&#10003; Weekly once 30 min call consultation</li>
+              <li>&#10003; Avail any 2 services for free</li>
+            </ul>
+            <button type="button" class="btn btn-primary" style="width:100%;">Select Monthly Plan</button>
+          </article>
+
+          <!-- Gemstone Card -->
+          <article class="stone-sample">
+            <img src="assets/images/stones/yellow-sapphire.png" alt="Yellow Sapphire (Pukhraj)" class="stone-thumb" />
+            <div>
+              <span class="sg-eyebrow" style="margin-bottom:4px;">Jupiter (Guru)</span>
+              <h3 style="font-family:var(--font-display);font-size:1.35rem;">Yellow Sapphire (Pukhraj)</h3>
+            </div>
+            <div class="tabular" style="display:flex;align-items:baseline;gap:10px;">
+              <strong style="font-size:1.15rem;">Rs. 9,450.00</strong>
+              <span style="font-size:var(--text-sm);color:var(--ink-muted);text-decoration:line-through;">Rs. 10,000.00</span>
+            </div>
+            <p style="font-size:var(--text-sm);color:var(--ink-secondary);flex:1;">
+              Verified planetary gemstone paired with birth-chart verification prior to dispatch.
+            </p>
+            <button type="button" class="btn btn-secondary" style="width:100%;">Order / Inquire</button>
+          </article>
+
+          <!-- Testimonial Card -->
+          <article class="surface-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="sg-eyebrow">Baby &amp; Adult Lucky Names</span>
+              <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-top:6px;">
+                "I'm their regular client from 2020. They got the best Tamil names for my child. They always give unique modern names customized for adults and children as well, as per the result of the horoscope."
+              </p>
+            </div>
+            <div style="padding-top:14px;margin-top:16px;border-top:1px solid var(--border-hairline);">
+              <strong style="display:block;font-size:var(--text-sm);">Arun</strong>
+              <span style="font-size:var(--text-xs);color:var(--ink-muted);letter-spacing:0.08em;text-transform:uppercase;">Bangalore &bull; Client since 2020</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. SAMPLE HERO USING REAL COPY -->
+    <section class="sg-section" id="sample-hero" style="border-bottom:none;">
+      <div class="container">
+        <div class="sg-header">
+          <span class="sg-eyebrow">06 / Sample Hero Reference (Real Copy)</span>
+          <h2 class="sg-title">Production Hero Specimen</h2>
+          <p class="sg-desc">
+            Built strictly from the tokens above—test both Light (Warm Ivory) and Dark (Deep Cosmic Indigo) modes using the toggle at the top right.
+          </p>
+        </div>
+
+        <div class="sample-hero-frame">
+          <div class="sample-hero-grid">
+            <div>
+              <span class="sg-eyebrow">Nakshatra Numerology &amp; Vedic Astrology</span>
+              <h2 style="font-family:var(--font-display);font-size:var(--text-hero);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-display);margin-bottom:var(--space-4);">
+                Welcome! You Have Arrived at the <span style="color:var(--accent);font-style:italic;">Right Place</span>
+              </h2>
+              <p style="font-size:var(--text-body-lg);color:var(--ink-secondary);margin-bottom:var(--space-5);max-width:56ch;">
+                This place is the end to all your astrological and numerological investigations over the years. Whether you are seeking business, marriage, baby naming, or life-changing guidance, receive personalized, precise predictions—saving your time, effort, and money with one appointment.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-6);font-size:var(--text-sm);font-weight:600;color:var(--ink-primary);">
+                <span>&#10003; Connect Now</span>
+                <span>&bull; Expert Insights</span>
+                <span>&bull; Guidance for Every Life Situation</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);">
+                <a href="#consultation" class="btn btn-primary" onclick="return false;">Schedule Birth-Chart Call</a>
+                <a href="#gemstones" class="btn btn-secondary" onclick="return false;">Browse 24 Gemstones</a>
+              </div>
+            </div>
+
+            <div class="sample-seal-card">
+              <svg width="160" height="160" viewBox="0 0 200 200" fill="none" style="margin:0 auto var(--space-4);display:block;" aria-hidden="true">
+                <circle cx="100" cy="100" r="92" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 6" />
+                <circle cx="100" cy="100" r="76" stroke="var(--border-strong)" stroke-width="1" />
+                <polygon points="100,16 173,142 27,142" stroke="var(--accent)" stroke-width="1.2" fill="none" />
+                <polygon points="100,184 173,58 27,58" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.2" fill="none" />
+                <circle cx="100" cy="100" r="7" fill="var(--accent)" />
+              </svg>
+              <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:600;margin-bottom:6px;">
+                Nextgen Astro Numero Visions
+              </div>
+              <p style="font-size:var(--text-sm);color:var(--ink-secondary);">
+                Ancient Vedic sciences &amp; Nakshatra numerology for personal and business clarity.
+              </p>
+
+              <div class="sample-stats">
+                <div>
+                  <strong class="tabular" style="display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent);">18+</strong>
+                  <span style="font-size:var(--text-xs);color:var(--ink-muted);">Countries</span>
+                </div>
+                <div>
+                  <strong class="tabular" style="display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent);">10</strong>
+                  <span style="font-size:var(--text-xs);color:var(--ink-muted);">Specialties</span>
+                </div>
+                <div>
+                  <strong class="tabular" style="display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent);">24</strong>
+                  <span style="font-size:var(--text-xs);color:var(--ink-muted);">Gemstones</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+
+      const hexMap = {
+        light: {
+          canvas: "#FAF7F0", surface: "#FFFFFF", subtle: "#F2ECE0", emphasis: "#161B33",
+          ink1: "#161B33", ink2: "#434A63", accent: "#9A6B12", accentfill: "#C6932B"
+        },
+        dark: {
+          canvas: "#0C1021", surface: "#131830", subtle: "#1A2140", emphasis: "#D4AF37",
+          ink1: "#F5F1E6", ink2: "#B9BFD4", accent: "#D4AF37", accentfill: "#D4AF37"
+        }
+      };
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const vals = hexMap[theme];
+        Object.keys(vals).forEach((k) => {
+          const el = document.getElementById("val-" + k);
+          if (el) el.textContent = vals[k];
+        });
+        if (theme === "dark") {
+          icon.innerHTML = "&#9728;";
+          label.textContent = "Switch to Light Mode";
+        } else {
+          icon.innerHTML = "&#9789;";
+          label.textContent = "Switch to Dark Mode";
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>

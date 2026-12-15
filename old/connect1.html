@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology Consultation Form</title>
+    <style>
+        /* Keep the same CSS styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin-top: 40px;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-top: 100px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            display: flex;
+        }
+
+        .form-box h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 20px;
+            color: #333333;
+        }
+
+        .form-box {
+            flex-direction: column;
+            height: auto;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+            color: #333333;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .connect-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .connect-button:hover {
+            background-color: #0056b3;
+        }
+
+        .info-paragraph {
+            font-size: 12px;
+            color: #666;
+            margin: 20px 0 10px;
+            line-height: 1.5;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @media (max-width: 780px) {
+            body {
+                margin-top: 0px;
+                margin-bottom: 50px;
+            }
+            .form-container {
+                margin-top: 0px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Astrology Consultation Form</h2>
+            <form id="astro-form">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+
+                <label for="time-of-birth">Time of Birth:</label>
+                <input type="time" id="time-of-birth" name="time-of-birth" required>
+
+                <label for="place-of-birth">Place of Birth:</label>
+                <input type="text" id="place-of-birth" name="place-of-birth" required>
+
+                <label for="main-services">Purpose:</label>
+                <select id="main-services" name="main-services" required onchange="showSubOptions()">
+                    <option value="business">Business</option>
+                    <option value="new-born-baby">New Born Baby</option>
+                    <option value="marriage">Marriage</option>
+                    <option value="pregnancy">Pregnancy</option>
+                    <option value="vehicles">Vehicles</option>
+                    <option value="career">Career</option>
+                    <option value="vastu-shastra">Vastu Shastra</option>
+                    <option value="birth-time-rectification">Birth Time Rectification</option>
+                    <option value="complete-life-predictions">Complete Life Predictions</option>
+                    <option value="lucky-predictions">Lucky Predictions</option>
+                </select>
+
+                <select id="sub-services" name="sub-services" style="display: none;"></select>
+
+                <label for="more-details">More Details:</label>
+                <textarea id="more-details" name="more-details" placeholder="Provide additional information here..." rows="4"></textarea>
+
+                <button type="button" id="connect-button" class="connect-button">Connect</button>
+            </form>
+            
+            <p class="info-paragraph">
+                "Any date of birth isn't ideal. To make the most out of your horoscope, we help you explore your possibilities by concentrating on your strengths and then knowing your shortcomings. We forecast your life cycle's strong and weak points so you can make the best possible plans for your future."
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const subOptions = {
+            "business": [
+                { text: "Business name", value: "business-name" },
+                { text: "New business", value: "new-business" },
+                { text: "Partnership business", value: "partnership-business" }
+            ],
+            "new-born-baby": [
+                { text: "Baby lucky names", value: "baby-lucky-names" },
+                { text: "Complete Baby AstroNumerology Prediction", value: "complete-baby-astronumerology-prediction" }
+            ],
+            "marriage": [
+                { text: "Marriage matching", value: "marriage-matching" },
+                { text: "Love marriage", value: "love-marriage" },
+                { text: "Second marriage", value: "second-marriage" }
+            ],
+            "pregnancy": [
+                { text: "Pregnancy timings", value: "pregnancy-timings" },
+                { text: "Infertility Treatments", value: "infertility-treatments" },
+                { text: "Delivery timings", value: "delivery-timings" }
+            ],
+            "vehicles": [
+                { text: "Lucky number selection", value: "lucky-number-selection" }
+            ],
+            "career": [
+                { text: "Job or Own Business", value: "job-or-own-business" },
+                { text: "Government or Private Job", value: "government-or-private-job" }
+            ],
+            "vastu-shastra": [
+                { text: "House vastu correction", value: "house-vastu-correction" },
+                { text: "Office vastu correction", value: "office-vastu-correction" },
+                { text: "Land vastu correction", value: "land-vastu-correction" },
+                { text: "Vastu Rectified House plan", value: "vastu-rectified-house-plan" }
+            ],
+            "birth-time-rectification": [
+                { text: "Identifying the accurate birth time", value: "identifying-the-accurate-birth-time" }
+            ],
+            "complete-life-predictions": [
+                { text: "Complete life AstroNumerology prediction", value: "complete-life-astronumerology-prediction" }
+            ],
+            "lucky-predictions": [
+                { text: "Lucky stones", value: "lucky-stones" },
+                { text: "Lucky numbers", value: "lucky-numbers" },
+                { text: "Lucky colours", value: "lucky-colours" }
+            ]
+        };
+
+        function showSubOptions() {
+            const mainSelect = document.getElementById("main-services");
+            const subSelect = document.getElementById("sub-services");
+            const selectedValue = mainSelect.value;
+            
+            subSelect.innerHTML = "";
+            
+            if (subOptions[selectedValue]) {
+                subSelect.style.display = "block";
+                subOptions[selectedValue].forEach(sub => {
+                    let option = document.createElement("option");
+                    option.value = sub.value;
+                    option.textContent = sub.text;
+                    subSelect.appendChild(option);
+                });
+            } else {
+                subSelect.style.display = "none";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const service = urlParams.get('service');
+            const subservice = urlParams.get('subservice');
+
+            if (service) {
+                const mainSelect = document.getElementById('main-services');
+                mainSelect.value = service;
+                showSubOptions();
+
+                // Small delay to ensure options are populated
+                setTimeout(() => {
+                    const subSelect = document.getElementById('sub-services');
+                    if (subservice) {
+                        subSelect.value = subservice;
+                    }
+                }, 50);
+            }
+        });
+
+        document.getElementById('connect-button').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            const timeOfBirth = document.getElementById('time-of-birth').value;
+            const placeOfBirth = document.getElementById('place-of-birth').value;
+            const mainService = document.getElementById('main-services').value;
+            const subService = document.getElementById('sub-services').value;
+            const moreDetails = document.getElementById('more-details').value;
+
+            if (!name || !dob || !timeOfBirth || !placeOfBirth || !mainService || !subService) {
+                alert("Please fill out all required fields.");
+                return;
+            }
+
+            const message = `Name: ${name}\nDate of Birth: ${dob}\nTime of Birth: ${timeOfBirth}\nPlace of Birth: ${placeOfBirth}\nService: ${mainService}\nSubservice: ${subService}\nMore Details: ${moreDetails}`;
+            const whatsappNumber = '+917449077999';
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.location.href = whatsappURL;
+        });
+    </script>
+</body>
+</html>

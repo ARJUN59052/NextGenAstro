@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Lucky Baby Name</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contact.css">
+
+    <style>
+        
+        .container {
+            width: 80%;
+            margin: auto;
+            
+            padding: 20px;
+        }
+       
+        
+        .content h2 {
+            color: #333;
+        }
+        .content p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+    </style>    
+</head>
+<body>
+    <div class="im">
+
+        <div class="header">
+            <!-- Logo Section -->
+            <div class="logo">
+                <img src="logo (2).png" alt="Logo">
+                <span>Nextgen Astro Numero Visions</span>
+                <!-- Hamburger Icon for Mobile -->
+                <div class="nav-menu" onclick="toggleMenu()">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+    
+            <!-- Navigation Menu -->
+            <div id="menu" class="menu">
+                <ul>
+                    <li><a href="about2.html">About</a></li>
+                      
+                   <li class="dropdown">
+                        <a href="#" onclick="toggleDropdown(event)">Services</a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Business</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=business&subservice=business-name">Business name</a>
+                                    <a href="connect1.html?service=business&subservice=new-business">New business</a>
+                                    <a href="connect1.html?service=business&subservice=partnership-business">Partnership business</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">New Born Baby</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=new-born-baby&subservice=baby-lucky-names">Baby lucky names</a>
+                                    <a href="connect1.html?service=new-born-baby&subservice=complete-baby-astronumerology-prediction">Complete Baby AstroNumerology Prediction</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Marriage</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=marriage&subservice=marriage-matching">Marriage matching</a>
+                                    <a href="connect1.html?service=marriage&subservice=love-marriage">Love marriage</a>
+                                    <a href="connect1.html?service=marriage&subservice=second-marriage">Second marriage</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Pregnancy</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=pregnancy&subservice=pregnancy-timings">Pregnancy timings</a>
+                                    <a href="connect1.html?service=pregnancy&subservice=infertility-treatments">Infertility Treatments</a>
+                                    <a href="connect1.html?service=pregnancy&subservice=delivery-timings">Delivery timings</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Vehicles</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=vehicles&subservice=lucky-number-selection">Lucky number selection</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Career</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=career&subservice=job-or-own-business">Job or Own Business</a>
+                                    <a href="connect1.html?service=career&subservice=government-or-private-job">Government or Private Job</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Vastu Shastra</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=vastu-shastra&subservice=house-vastu-correction">House vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=office-vastu-correction">Office vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=land-vastu-correction">Land vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=vastu-rectified-house-plan">Vastu Rectified House plan</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Birth time Rectification</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=birth-time-rectification&subservice=identifying-the-accurate-birth-time">Identifying the accurate birth time</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Complete Life Predictions</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=complete-life-predictions&subservice=complete-life-astronumerology-prediction">Complete life AstroNumerology prediction</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Lucky Predictions</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-stones">Lucky stones</a>
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-numbers">Lucky numbers</a>
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-colours">Lucky colours</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+
+                     <li><a href="Personalized.html">Personalized Guidances</a></li>
+                        <li><a href="Testimonials.html">Testimonials</a></li>
+                    <li><a href="connect.html">Call Consultation</a></li>
+                    <li><a href="gemstone.html">Gemstone</a></li>
+                    <li><a href="marriagematch.html">Marriage Match </a></li>
+                    <li><a href="contact1.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+    
+        <div class="container">
+            <div class="content">
+                <h2 style="text-align: center;">Refunds and Cancellation</h2>
+                <!-- <p>As we provide Astrology and Numerology services, clients are requested to read the Disclaimer below and make an informed decision before purchasing our services.</p>
+                <p><strong>Refunds are not possible</strong> once the services have been availed.</p>
+    
+                <h2>Disclaimer</h2>
+                <p>Just as a doctor cannot guarantee to heal you, nor an attorney can guarantee that you will win a court case, an Astro-Numerologist cannot guarantee accurate predictions or client satisfaction.</p>
+                <p>All consultations are provided on a <strong>"best efforts"</strong> basis, and we disclaim any personal, financial, or legal liability for actions taken by clients based on a consultation with <strong>Next Gen Astro Numero Visions</strong>.</p>
+                <p>Our experts do not provide any guarantees and will not be held responsible for any prediction inaccuracies. Astrology & Numerology have their limitations; they can indicate tendencies, inclinations, and potentials but not certainties. Clients are advised to use their own good judgment and common sense when making important decisions.</p> -->
+                <p>As we are giving Astrology and Numerology services, clients are requested to read the below Disclaimer and make informed decision before purchase of our services, since refund is not possible after availing the services.</p>
+            </div>
+        </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="about">
+                    <h3>About Us</h3>
+                    <p>Nextgen Astro Numero Visions combines astrology and numerology to provide insightful guidance for personal and business success. It offers modern solutions based on ancient sciences to shape a prosperous future.</p>
+                    <a href="">www.NextGenAstro.com</a>
+                </div>
+                <div class="links">
+                    <h3>Short Links</h3>
+                    <ul>
+                        <li><a href="about2.html">About Us</a></li><br>
+                    
+                        <li><a href="Refunds.html">Refunds & Cancellation</a></li><br>
+                        <li><a href="Privacy.html">Privacy Policy</a></li><br>
+                        <li><a href="Terms.html">Terms and condition</a></li><br>
+                        <li><a href="contact1.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="contact">
+                    <h3>Follow Us</h3>
+                    <p>📞 +91 74490 77999</p>
+                    <p>📧 email@gmail.com</p>
+                </div>
+            
+    </footer>
+    <div class="copyright">
+        copyright © 2024 Nextgen Astro Numerovisions. All Rights Reserved.
+    </div>
+</footer1>
+
+    <script>
+        // Toggle the main dropdown menu
+    function toggleDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation(); // Prevent event from bubbling up
+        const dropdown = event.target.closest('.dropdown');
+        const dropdownContent = dropdown.querySelector('.dropdown-content');
+        dropdownContent.classList.toggle('show');
+    }
+
+    // Toggle the sub-dropdown menu
+    function toggleSubDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation(); // Prevent event from bubbling up
+
+        // Hide all other sub-dropdowns
+        const allSubDropdowns = document.querySelectorAll('.sub-dropdown-content');
+        allSubDropdowns.forEach(subDropdown => {
+            if (subDropdown !== event.target.nextElementSibling) {
+                subDropdown.classList.remove('show');
+            }
+        });
+
+        // Toggle the clicked sub-dropdown
+        const subDropdown = event.target.nextElementSibling;
+        subDropdown.classList.toggle('show');
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.matches('.dropdown a') && !event.target.matches('.dropdown-submenu a')) {
+            const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+        
+
+        const title = "Nextgen Astro Numerovisions";
+        let i = 0;
+        const speed = 100; // Speed of typing
+
+        function typeTitle() {
+            if (i < title.length) {
+                document.getElementById("title").innerHTML += title.charAt(i);
+                i++;
+                setTimeout(typeTitle, speed);
+            }
+        }
+
+        window.onload = function() {
+            typeTitle();
+        };
+    </script>
+    <script>
+    
+
+    document.getElementById('btn').addEventListener('click', function(event) {
+        event.preventDefault();
+        window.location.href = "connect.html";
+    });
+
+
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+        
+        // Close all dropdowns when menu is toggled
+        const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+        dropdowns.forEach(dropdown => {
+            dropdown.classList.remove('show');
+        });
+    }
+
+    function toggleDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const dropdown = event.target.closest('.dropdown');
+        const dropdownContent = dropdown.querySelector('.dropdown-content');
+        dropdownContent.classList.toggle('show');
+    }
+
+    function toggleSubDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const subDropdown = event.target.nextElementSibling;
+        subDropdown.classList.toggle('show');
+    }
+
+    // Close menus when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.menu') && !event.target.closest('.nav-menu')) {
+            const menu = document.getElementById('menu');
+            menu.classList.remove('show');
+            
+            const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+
+
+    </script>
+
+    <script>
+        function redirectToPage() {
+            window.location.href = "connect.html";
+        }
+        function redirectToPage1() {
+            window.location.href = "know_more.html";
+        }
+
+
+        
+        </script>
+</body>
+</html>

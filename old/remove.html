@@ -1,0 +1,70 @@
+from IPython.display import display, HTML
+
+# HTML and CSS code to create a card with a checkbox and blue border when selected
+html_code = """
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Basic styling for the card container */
+    .card {
+      width: 250px;
+      padding: 20px;
+      margin: 20px auto;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      font-family: Arial, sans-serif;
+      transition: border-color 0.3s ease;
+    }
+
+    /* Blue border styling when the card is selected */
+    .card.selected {
+      border-color: #007bff; /* Blue color for the border */
+    }
+
+    /* Checkbox styling */
+    .checkbox {
+      margin-top: 15px;
+    }
+
+    /* Text inside the card */
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .card-content {
+      font-size: 14px;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+
+  <script>
+    // JavaScript function to toggle the 'selected' class on the card
+    function toggleCardSelection(checkbox) {
+      var card = document.querySelector('.card');
+      if (checkbox.checked) {
+        card.classList.add('selected'); // Add blue border when checked
+      } else {
+        card.classList.remove('selected'); // Remove blue border when unchecked
+      }
+    }
+  </script>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-title">Card Title</div>
+  <div class="card-content">This is some description text inside the card.</div>
+  <!-- Checkbox to toggle blue border -->
+  <input type="checkbox" class="checkbox" onclick="toggleCardSelection(this)"> Select Card
+</div>
+
+</body>
+</html>
+"""
+
+# Display the HTML in Google Colab
+display(HTML(html_code))

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerology Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 20px;
+        }
+        .container {
+            width: 210mm;
+            height: 297mm;
+            padding: 20mm;
+            margin: 0 auto;
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            font-size: 20px;
+            font-style: initial;
+            color: blue;
+            font-weight: bold;
+            
+        }
+.header .a{
+    margin-right: 300px;
+
+}
+.header .b{
+   margin-left: 200px;
+}
+        .row {
+            display: flex;
+            margin-bottom: 50px;
+            margin-top: 10px;
+            flex-direction: row;
+        }
+        .row3{
+            display: flex;
+          
+            margin-top: 10px;
+            flex-direction: row; 
+        }
+.row4{
+    display: flex;
+          
+            margin-top: 10px;
+            flex-direction: row; 
+        
+        margin-left: 300px;
+}
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+        
+        .label{
+            background-color: blue;
+            padding: 5px;
+            color: white;
+           width: auto;
+           text-align: center;
+           
+        }
+        .label2{
+            background-color: blue;
+            padding: 5px;
+            color: white;
+           width: auto;
+           text-align: center;
+           margin-left: 150px;
+        }
+        .row input{
+            margin-left: 15px;
+            background-color: white;
+            border-color: white;
+            shape-outside: none;
+            box-shadow: none;
+            border: 2px solid #cccccc00;
+        }
+        textarea {
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      max-width: 800px;
+      height: 120px;
+      border-radius: 5px;
+      border: 2px solid #cccccc02;
+      resize: vertical;
+    }
+    .column{
+      flex-direction: row;
+      margin-top: 20px;
+    }
+
+    .full{
+        border-color: blue;
+      min-height: 400px;
+      margin-top: 20px;
+
+      box-shadow: 0 0 10px rgba(14, 85, 165, 0.541);
+    }
+    .column a{
+        margin-left: 50px;
+        margin-top: 20px;
+    }
+    .cusarea{
+        width: 200px;
+        height: 300px;
+        margin-left: 25px;
+    }
+    </style>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+    <div class="header">
+        <a class="a">9842140995</a> 
+        <a class="b">9942777999</a>
+     </div> 
+    <div class="container" id="containerToPrint">
+        
+         <div class="row">
+            <a class="label">லக்கணம்</a>
+            <input type="text" id="fullName" placeholder="Enter லக்கணம்">
+            <a class="label2">ராசி</a>
+            <input type="text" id="fullName" placeholder="Enter  ராசி">
+
+         </div>
+         <div class="row">
+            <a class="label">நட்சத்திரம்</a>
+            <input type="text" id="fullName" placeholder="Enter நட்சத்திரம்">
+         </div>
+         <div class="row3">
+            <a class="label">திசையின் பயணம் (நட்சத்திர பயணம்)</a>
+           
+         </div>
+         <div class="row">
+            <textarea id="voiceTextarea" placeholder="" ></textarea>
+         </div>
+         <div class="row">
+            <a class="label">படைப்பின் நோக்கம்</a>
+           
+         </div>
+         <div class="row">
+            <textarea id="voiceTextarea" placeholder="" ></textarea>
+         </div>
+
+         <div class="full">
+
+        
+         <div class="column">
+            
+            <a class="label">படைப்பின் நோக்கம்</a>
+            <a class="label">படைப்பின் நோக்கம்</a>
+            <a class="label">படைப்பின் நோக்கம்</a>
+           
+         </div>
+         <div class="column">
+            
+            <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+  
+                <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+  
+               <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+            
+         </div>
+        </div>
+    </div>
+    <button id="printButton" onclick="printContainer()">Print Content</button>
+    <script>
+    function printContainer() {
+        html2canvas(document.getElementById("containerToPrint")).then(function(canvas) {
+        // Convert the canvas to an image URL
+        const imgData = canvas.toDataURL("image/png");
+
+        // Create a new window for the print preview
+        const printWindow = window.open('', '', 'height=600,width=800');
+        printWindow.document.write('<html><head><title>Print Container</title></head><body>');
+        printWindow.document.write('<img src="' + imgData + '" style="width:100%; height:auto;"/>');
+        printWindow.document.write('</body></html>');
+        printWindow.document.close(); // Close the document
+        printWindow.print(); // Trigger the print dialog
+      });
+    }
+    </script>
+</body>
+</html>

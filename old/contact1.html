@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Lucky Baby Name</title>
+    
+    <link rel="stylesheet" href="contact.css">
+<style>
+
+body {
+            font-family: 'Poppins', sans-serif;
+           /* background-color: #ffffff;*/
+            margin: 0;
+            padding: 0;
+            color: #333;
+            
+            overflow-x: hidden;
+           background-image: url(''); /* Replace with your image URL */
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-attachment: fixed; /* Keeps the image fixed during scroll */
+
+
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+           
+            background-color: rgb(255, 255, 255); /* Semi-transparent black */
+    backdrop-filter: blur(2px); /* Apply the blur effect */
+            
+        }
+        
+
+      
+        .title {
+            font-size: 15px;
+            display: inline-block;
+            white-space: nowrap;
+            font-weight: 800;
+            margin-right: 50px;
+            font-family: 'Poppins', sans-serif;
+            color: rgb(27, 133, 233);
+    
+        }
+        .container {
+            padding: 20px;
+
+
+        }
+        .im{
+            background-color: rgba(230, 245, 239, 0.815);
+    background-size: cover; /* Make sure the background covers the entire page */
+    background-position: center; /* Center the background image */
+    background-repeat: no-repeat; /* Prevent repeating if the image is small */
+    
+        }
+        .left-column, .right-column {
+            flex: 1;
+            padding: 10px;
+            margin-left: 40px;
+        }
+        .left-column {
+            display: flex;
+            width: 50%;
+            flex-direction: column;
+          
+        }
+        
+        
+        
+        .left-column .btn {
+            padding: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 150px;
+           
+            border: none;
+           align-items: end;
+           font-family: 'Poppins', sans-serif;
+            border-radius: 10px;
+            background-color: #28c93d;
+            color: white;
+        }
+        .left-column .btn:hover {
+            padding: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 150px;
+           
+            border: none;
+           align-items: end;
+           font-family: 'Poppins', sans-serif;
+            border-radius: 10px;
+            background-color: #a7daae;
+            color: white;
+        }
+        .left-column .btn1{
+            padding: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 150px;
+           border-color:rgb(28, 180, 207) ;
+          
+           
+           font-family: 'Poppins', sans-serif;
+            border-radius: 10px;
+            background-color: rgb(236, 246, 248);;
+            color: rgb(17, 117, 134);
+        }
+        .left-column .btn1:hov{
+            padding: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 150px;
+           border-color:rgb(28, 180, 207) ;
+            border-width: 100px;
+        
+           align-items: end;
+           font-family: 'Poppins', sans-serif;
+            border-radius: 10px;
+            background-color: rgb(29, 76, 85);;
+            color: rgb(17, 117, 134);
+        }
+        .left-column .description{
+            color: black;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* Apply the blur effect */
+   
+        }
+       
+        .success-stories, .clients {
+            padding: 20px;
+            background-color: #f4f4f4;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .success-stories h2, .clients h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .card-view {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: calc(33.333% - 20px);
+        }
+        .clients-list {
+            display: flex;
+        flex-wrap: wrap;
+       
+            gap: 10px;
+            margin: 30px;
+            align-items: center;
+            flex-direction: row;
+            
+        }
+        .clients{
+            display: flex;
+            margin-top: 50px;
+            width: auto;
+            
+            flex-direction: row;
+            background-color: #93b92900;
+        }
+        .client {
+            width: 170px;
+            align-items: center;
+            background-color: rgba(62, 201, 97, 0.37);
+            padding: 10px;
+             border-radius: 15px;
+          
+            height: auto;
+        
+        }
+        
+        footer {
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before, footer::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-color: rgba(255, 255, 255, 0.1);
+            top: -100%;
+            left: -100%;
+            z-index: 1;
+            transform: rotate(45deg);
+            animation: animate 20s linear infinite;
+        }
+        footer::after {
+            animation-delay: -10s;
+        }
+        @keyframes animate {
+            0% { transform: rotate(45deg) translate(0, 0); }
+            100% { transform: rotate(45deg) translate(200%, 200%); }
+        }
+        .statistics-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 50px;
+    background-color: #ffffff00; /* Use your desired color */
+    padding: 30px;
+    border-radius: 15px;
+    background-image: url('path-to-your-background-image'); /* Add your background pattern image */
+    background-size: cover;
+    background-position: center;
+}
+
+.stat-card {
+    background-color: white;
+    border-radius: 50%;
+    text-align: center;
+    padding: 20px;
+    width: 150px;
+    height: 150px;
+   margin: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #8B2A2A;
+}
+
+.stat-card p {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+    color: #333;
+}
+.zodiac-section {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+}
+
+.zodiac-section h2 {
+    font-size: 28px;
+    color: #8B2A2A; /* Match the theme color */
+    margin-bottom: 10px;
+}
+
+.zodiac-section p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.zodiac-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.zodiac-card {
+    text-align: center;
+    margin: 10px;
+    flex: 1 1 20%;
+    max-width: 150px;
+}
+
+.zodiac-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+.zodiac-card p {
+    font-size: 16px;
+    color: #8B2A2A;
+    font-weight: 600;
+    margin: 0;
+}
+
+
+.whatsapp-logo {
+    width: 40px; /* Adjust size as needed */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 60px;
+}
+.maintitle{
+    font-size: 30px;
+    color: rgb(27, 133, 233);
+  
+    border-radius: 50px;
+    width: auto;
+}
+
+
+
+.left-column1 {
+    flex: 1;
+    padding-right: 20px;
+}
+.left-column1 .video-card1 {
+           
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+.video-card1 {
+   
+    border-radius: 10px; /* Rounded corners for the card */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for card effect */
+    overflow: hidden;
+    width: 500px;
+    margin: 30px;
+    height: 300px;
+}
+
+.video-card1 iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+.right-column1 {
+    flex: 1;
+    display: flex;
+   
+    flex-direction: column;
+    justify-content: center;
+   
+}
+
+.right-column1 .title {
+    font-size: 12px;
+
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.right-column1 .description {
+    font-size: 18px;
+    margin: 0;
+}
+
+.right-column1 .title{font-size: 40px;
+padding: 10px;
+display: flex;
+}
+
+.feedback-section {
+    padding: 40px;
+    flex-direction: column;
+    background-color: #cee9ee13; /* White background for the section */
+    background-color: rgba(230, 245, 239, 0.815);
+    
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #2a8fca; /* Dark text color */
+}
+
+.feedback-list {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feedback-item {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    background-color: #f9f9f9; /* Light background for each feedback item */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    
+}
+.feedback-item img{
+    width: 170px;
+}
+
+.lottie-container {
+    width: 60px; /* Size of the Lottie animation container */
+    height: 60px; /* Size of the Lottie animation container */
+}
+
+
+.feedback-text {
+    font-size: 1.2em;
+    margin: 0 0 10px;
+    margin-left: 20px;
+    color: #555; /* Dark gray text color */
+}
+
+.feedback-author {
+    font-weight: bold;
+    margin: 0;
+    margin-left: 20px;
+}
+
+.feedback-role {
+    font-style: italic;
+    margin-left: 20px;
+    color: #777; /* Light gray text color */
+}
+/* Modal Content */
+.modal-content {
+    background-color: #fff; /* White background for the modal content */
+    margin: 15% auto; /* 15% from the top and center horizontally */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Width of the modal */
+    max-width: 600px; /* Maximum width of the modal */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Close Button */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Form Styles */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.connect-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.connect-button:hover {
+    background-color: #218838;
+}
+  /* Basic Reset */
+  body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9fafc;
+        }
+
+        ul {
+            list-style: none; /* Remove bullet points */
+            padding: 0;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none; /* Remove underline */
+            color: #333;
+            font-size: 16px;
+        }
+
+        a:hover {
+            color: #597cff;
+        }
+
+       /* Header Styling */
+/* Header Styling */
+.header {
+    display: flex;
+    flex-direction: row; /* Mobile-first approach */
+    align-items: center; /* Vertically center items */
+    justify-content: space-between; /* Space between logo and menu */
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative; /* To position dropdown properly */
+    width: 100%; /* Makes the header span the full width */
+    box-sizing: border-box; /* Ensures padding is included within the width */
+}
+
+/* Menu Styling */
+.menu {
+    margin-left: auto; /* Push menu to the far right */
+    display: flex;
+  
+}
+
+/* Example menu item styling */
+.menu-item {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+
+        /* Logo Section */
+       
+        .logo{
+            display: flex;
+            flex-direction: row;
+        }
+       
+        .logo img {
+            
+            height: 50px;
+        
+        }
+
+        .logo span {
+            font-size: 22px;
+            margin-top: 12px;
+            font-weight: bold;
+           
+            color: #597cff;
+        }
+
+        /* Menu Styling */
+      
+
+        .menu ul {
+            display: flex;
+            flex-direction: row;
+         
+        }
+
+        #menu ul li {
+            position: relative;
+        }
+
+        #menu ul li a {
+            
+            transition: color 0.3s, background-color 0.3s;
+            display: block; /* Ensure full clickable area */
+        }
+
+        #menu ul li a:hover {
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        
+/* Dropdown styles */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    width: 250px;
+    top: 100%;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.dropdown-content a {
+    display: block;
+    margin: 5px 0;
+    color: #333;
+    text-decoration: none; /* Remove underline from dropdown links */
+}
+
+.dropdown-content a:hover {
+    color: #597cff;
+}
+
+/* Show classes */
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-submenu {
+    position: relative;
+}
+
+.sub-dropdown-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.sub-dropdown-content.show {
+    display: block;
+}
+        
+
+     
+        .nav-menu {
+                display: none; /* Hide hamburger in desktop */
+            }
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+
+            .header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 20px 30px;
+            }
+          .menu{
+            display: none; /* Initially hidden */
+    flex-direction: column; /* Stack items vertically */
+    background-color: #f9f9f9; /* Optional: Add a background */
+    padding: 10px; /* Optional: Add padding for spacing */
+    width: 100%; /* Full width */
+    position: absolute; /* Make it appear as a dropdown */
+    top: 60px; /* Adjust based on header height */
+    left: 0;
+    z-index: 1000; /* Ensure it appears above other elements */
+   
+          }
+.menu ul{
+    display: flex;
+    flex-direction: column;
+}
+.logo span{
+    margin-left: 10px;
+}
+          .menu.show{
+            display: flex;
+            flex-direction: column;
+          }
+               /* Hamburger Icon for Mobile */
+               .nav-menu {
+                margin-top: 12px;
+                margin-left: 25px;
+                display: block;
+            }
+            .logo span{
+                font-size: 15px
+            }
+            
+            .maintitle{
+                margin-top: 0px;
+                font-size: 25px;
+            }
+            .container{
+                display: flex;
+                flex-direction: column;
+            }
+            .right-column{
+                display: none;
+            }
+            .statistics-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    background-color: #ffffff00; /* Use your desired color */
+  margin: 10px;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+}
+
+.stat-card {
+    background-color: white;
+    border-radius: 50%;
+    text-align: center;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+ margin-top: 5px;
+
+ margin-right: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #8B2A2A;
+}
+
+.stat-card p {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+    color: #333;
+}
+         
+.clients-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 equal-width columns */
+  
+            gap: 10px;
+            margin: 30px;
+            align-items: center;
+            flex-direction: row;
+            
+        }
+        .feedback-item {
+    display: flex;
+    padding: 20px;
+    flex-direction:column;
+    align-items: center;
+    background-color: #f9f9f9; /* Light background for each feedback item */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    
+}
+     .clients{
+            display: flex;
+            margin-top: 50px;
+            width: auto;
+            
+            flex-direction: row;
+            background-color: #93b92900;
+        }
+        .client {
+            width: 100px;
+            align-items: center;
+            background-color: rgba(62, 201, 97, 0.37);
+            padding: 10px;
+             border-radius: 15px;
+          
+            height: auto;
+        
+        }
+         .left-column .btn1{
+            padding: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 150px;
+           border-color:rgb(28, 180, 207) ;
+            margin-top:15px;
+           
+           font-family: 'Poppins', sans-serif;
+            border-radius: 10px;
+            background-color: rgb(236, 246, 248);;
+            color: rgb(17, 117, 134);
+        }
+        }
+
+
+.b{
+    background-color: rgba(60, 107, 67, 0); /* Semi-transparent black */
+    backdrop-filter: blur(10px); /* Apply the blur effect */
+   border-radius: 180px;
+}
+
+  .intro_image{
+    width: 350px;
+    height: 350px;
+    margin-right: 20px;
+  }
+  
+   /* Responsive styling */
+   @media (max-width: 780px) {
+    .header{
+        display: flex;
+        flex-direction: column;
+    }
+    
+    
+    .title{
+        font-size: 10px;
+    }
+    
+
+  }
+  .titles{
+    font-size: 34px;
+    color: #1fa83f;
+    margin: 50px;
+  }
+  .descriptions{
+    font-size: 17px;
+    margin: 50px;
+  }
+  
+  .menu a{
+      font-size:14px;
+      padding: 10px;
+      color: black;
+  }
+   .menu a:hover{
+       color: blue;
+   }
+  
+
+</style>
+
+
+</head>
+<body>
+    <div class="im">
+
+        <div class="header">
+            <!-- Logo Section -->
+            <div class="logo">
+                <img src="logo (2).png" alt="Logo">
+                <span>Nextgen Astro Numero Visions</span>
+                <!-- Hamburger Icon for Mobile -->
+                <div class="nav-menu" onclick="toggleMenu()">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+    
+            <!-- Navigation Menu -->
+            <div id="menu" class="menu">
+                <ul>
+                    <li><a href="about2.html">About</a></li>
+                      
+                    <li class="dropdown">
+                        <a href="#" onclick="toggleDropdown(event)">Services</a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Business</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=business&subservice=business-name">Business name</a>
+                                    <a href="connect1.html?service=business&subservice=new-business">New business</a>
+                                    <a href="connect1.html?service=business&subservice=partnership-business">Partnership business</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">New Born Baby</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=new-born-baby&subservice=baby-lucky-names">Baby lucky names</a>
+                                    <a href="connect1.html?service=new-born-baby&subservice=complete-baby-astronumerology-prediction">Complete Baby AstroNumerology Prediction</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Marriage</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=marriage&subservice=marriage-matching">Marriage matching</a>
+                                    <a href="connect1.html?service=marriage&subservice=love-marriage">Love marriage</a>
+                                    <a href="connect1.html?service=marriage&subservice=second-marriage">Second marriage</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Pregnancy</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=pregnancy&subservice=pregnancy-timings">Pregnancy timings</a>
+                                    <a href="connect1.html?service=pregnancy&subservice=infertility-treatments">Infertility Treatments</a>
+                                    <a href="connect1.html?service=pregnancy&subservice=delivery-timings">Delivery timings</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Vehicles</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=vehicles&subservice=lucky-number-selection">Lucky number selection</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Career</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=career&subservice=job-or-own-business">Job or Own Business</a>
+                                    <a href="connect1.html?service=career&subservice=government-or-private-job">Government or Private Job</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Vastu Shastra</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=vastu-shastra&subservice=house-vastu-correction">House vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=office-vastu-correction">Office vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=land-vastu-correction">Land vastu correction</a>
+                                    <a href="connect1.html?service=vastu-shastra&subservice=vastu-rectified-house-plan">Vastu Rectified House plan</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Birth time Rectification</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=birth-time-rectification&subservice=identifying-the-accurate-birth-time">Identifying the accurate birth time</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Complete Life Predictions</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=complete-life-predictions&subservice=complete-life-astronumerology-prediction">Complete life AstroNumerology prediction</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-submenu">
+                                <a href="#" onclick="toggleSubDropdown(event)">Lucky Predictions</a>
+                                <div class="sub-dropdown-content">
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-stones">Lucky stones</a>
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-numbers">Lucky numbers</a>
+                                    <a href="connect1.html?service=lucky-predictions&subservice=lucky-colours">Lucky colours</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+
+
+                     <li><a href="Personalized.html">Personalized Guidances</a></li>
+                        <li><a href="Testimonials.html">Testimonials</a></li>
+                    <li><a href="connect.html">Call Consultation</a></li>
+                    <li><a href="gemstone.html">Gemstone</a></li>
+                    <li><a href="marriagematch.html">Marriage Match </a></li>
+                    <li><a href="contact1.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+    <section class="contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <div class="address">
+                    <!-- <h3>Consultation Office</h3>
+                    <p>1st Floor, Highgrow Consultants Building,<br>P-31, 11th Street, Anna Nagar,<br>Chennai - 600040, India</p> -->
+                    <p><strong>Office Timings:</strong> 11:00 AM - 08:00 PM </p>
+                    <p><strong>Working Day:</strong> Monday to Saturday </p>
+                    <p><strong>Phone:</strong> +91 74490 77999</p>
+                    <p><strong>Email:</strong> email@gmail.com</p>
+                    <p><strong>YouTube Link:</strong> <br><a href="https://www.youtube.com/">https://www.youtube.com/</a></p>
+                    <p>For personal & business consultations, visit:<br><a href="https://www.NextGenAstro.com">www.NextGenAstro.com</a></p>
+                </div>
+                <div class="map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18..." 
+                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="about">
+                    <h3>About Us</h3>
+                    <p>Nextgen Astro Numero Visions combines astrology and numerology to provide insightful guidance for personal and business success. It offers modern solutions based on ancient sciences to shape a prosperous future.</p>
+                    <a href="">www.NextGenAstro.com</a>
+                </div>
+                <div class="links">
+                    <h3>Short Links</h3>
+                    <ul>
+                        <li><a href="about2.html">About Us</a></li><br>
+                    
+                        <li><a href="Refunds.html">Refunds & Cancellation</a></li><br>
+                        <li><a href="Privacy.html">Privacy Policy</a></li><br>
+                        <li><a href="Terms.html">Terms and condition</a></li><br>
+                        <li><a href="contact1.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="contact">
+                    <h3>Follow Us</h3>
+                    <p>📞 +91 74490 77999</p>
+                    <p>📧 email@gmail.com</p>
+                </div>
+            
+    </footer>
+    <footer1>
+        <div class="copyright">
+            copyright © 2024 Nextgen Astro Numerovisions. All Rights Reserved.
+        </div>
+    </footer1>
+
+   <script>
+        // Toggle the main dropdown menu
+    function toggleDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation(); // Prevent event from bubbling up
+        const dropdown = event.target.closest('.dropdown');
+        const dropdownContent = dropdown.querySelector('.dropdown-content');
+        dropdownContent.classList.toggle('show');
+    }
+
+    // Toggle the sub-dropdown menu
+    function toggleSubDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation(); // Prevent event from bubbling up
+
+        // Hide all other sub-dropdowns
+        const allSubDropdowns = document.querySelectorAll('.sub-dropdown-content');
+        allSubDropdowns.forEach(subDropdown => {
+            if (subDropdown !== event.target.nextElementSibling) {
+                subDropdown.classList.remove('show');
+            }
+        });
+
+        // Toggle the clicked sub-dropdown
+        const subDropdown = event.target.nextElementSibling;
+        subDropdown.classList.toggle('show');
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.matches('.dropdown a') && !event.target.matches('.dropdown-submenu a')) {
+            const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+        
+
+        const title = "Nextgen Astro Numerovisions";
+        let i = 0;
+        const speed = 100; // Speed of typing
+
+        function typeTitle() {
+            if (i < title.length) {
+                document.getElementById("title").innerHTML += title.charAt(i);
+                i++;
+                setTimeout(typeTitle, speed);
+            }
+        }
+
+        window.onload = function() {
+            typeTitle();
+        };
+    </script>
+    <script>
+    
+
+    document.getElementById('btn').addEventListener('click', function(event) {
+        event.preventDefault();
+        window.location.href = "connect.html";
+    });
+
+
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+        
+        // Close all dropdowns when menu is toggled
+        const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+        dropdowns.forEach(dropdown => {
+            dropdown.classList.remove('show');
+        });
+    }
+
+    function toggleDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const dropdown = event.target.closest('.dropdown');
+        const dropdownContent = dropdown.querySelector('.dropdown-content');
+        dropdownContent.classList.toggle('show');
+    }
+
+    function toggleSubDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const subDropdown = event.target.nextElementSibling;
+        subDropdown.classList.toggle('show');
+    }
+
+    // Close menus when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.menu') && !event.target.closest('.nav-menu')) {
+            const menu = document.getElementById('menu');
+            menu.classList.remove('show');
+            
+            const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+
+
+    </script>
+
+    <script>
+        function redirectToPage() {
+            window.location.href = "connect.html";
+        }
+        function redirectToPage1() {
+            window.location.href = "know_more.html";
+        }
+
+
+        
+        </script>
+</body>
+</html>

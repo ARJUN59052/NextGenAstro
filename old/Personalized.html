@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="contact.css">
+    <style>
+        body {
+            font-family: 'poppins';
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+            color: #222;
+            text-align: center;
+        }
+
+        .pricing-section {
+            padding: 20px;
+            background: white;
+        }
+
+        .Package {
+            color: rgb(7, 146, 238);
+            text-align: center;
+            padding: 20px;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background: #f9f9f9;
+            padding: 30px;
+            margin-right: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgb(140, 133, 255);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #330197;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            color: rgb(245, 139, 90);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .discount {
+            background: #d1c4ff;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card a {
+            display: inline-block;
+            background: rgb(15, 97, 250);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-card a:hover {
+            background: #330197;
+        }
+
+        .pricing-card ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin: 15px 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .pricing-card li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .pricing-card li:before {
+            content: "•";
+            color: rgb(47, 28, 106);
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card {
+                width: 260px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .pricing-cards {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+
+            .pricing-card {
+                width: 30%;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .pricing-cards {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .pricing-card {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pricing-section">
+        <h1 class="Package">Choose Your Next Gen Astro Numero Visions Package</h1>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Daily Good & Bad Timings</h3>
+                <p>Daily planetary updates for auspicious timings and avoiding misfortunes.</p>
+                <a href="connect2.html?package=daily-timings">Start</a>
+                <p class="price-tag">All for just Rs. 14,999 /-</p>
+                <ul>
+                    <li>24/7 Panchang & Rahu Kaal Alerts</li>
+                </ul>
+            </div>
+            <div class="pricing-card most-popular">
+                <h3>Monthly Package</h3>
+                <p>Perfect for seekers exploring cosmic guidance for short-term clarity.</p>
+                <a href="connect2.html?package=monthly-package">Start Your Journey</a>
+                <p class="price-tag">All for just Rs. 49,999 /-</p>
+                <ul>
+                    <li>Daily Good time and Bad time</li>
+                    <li>Weekly once 30 min call consultation</li>
+                    <li>Avail any 2 services for free</li>
+                </ul>
+            </div>
+            <div class="pricing-card">
+                <h3>Annual Package</h3>
+                <p>Unlock year-long cosmic wisdom and deeper astrological insights.</p>
+                <a href="connect2.html?package=annual-package">Align Your Stars</a>
+                <p class="price-tag">All for just Rs. 3,49,999 /-</p>
+                <ul>
+                    <li>Daily Good time and Bad time</li>
+                    <li>Weekly once 30 min call consultation</li>
+                    <li>Avail any 6 services for free</li>
+                    <li>Lucky Gemstone for free</li>
+                    <li>Personalized Guidances throughout the year</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="about">
+                    <h3>About Us</h3>
+                    <p>Nextgen Astro Numero Visions combines astrology and numerology to provide insightful guidance for personal and business success. It offers modern solutions based on ancient sciences to shape a prosperous future.</p>
+                    <a href="">www.NextGenAstro.com</a>
+                </div>
+                <div class="links">
+                    <h3>Short Links</h3>
+                    <ul>
+                        <li><a href="about2.html">About Us</a></li><br>
+                        <li><a href="Refunds.html">Refunds & Cancellation</a></li><br>
+                        <li><a href="Privacy.html">Privacy Policy</a></li><br>
+                        <li><a href="Terms.html">Terms and condition</a></li><br>
+                        <li><a href="contact1.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="contact">
+                    <h3>Follow Us</h3>
+                    <p>📞 +91  74490 77999</p>
+                    <p>📧 email@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <footer1>
+        <div class="copyright">
+            copyright © 2024 Nextgen Astro Numerovisions. All Rights Reserved.
+        </div>
+    </footer1>
+</body>
+
+</html>

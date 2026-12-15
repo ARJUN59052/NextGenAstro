@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerology Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 20px;
+            background-color: rgba(48, 175, 54, 0.274);
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+        .label{
+            color: black;
+            padding: 20px;
+        }
+        input{
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+        
+        
+        
+    </style>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+    
+    <div class="container" id="containerToPrint">
+        
+         <div class="row">
+            <a class="label">லக்கணம்</a>
+            <input type="text" id="result" placeholder="Enter லக்கணம்">
+            <i class="fas fa-microphone" style="font-size: 24px; color: #333;" id="start-btn"></i>
+
+            <a class="label2">ராசி</a>
+            <input type="text" id="result1" placeholder="Enter  ராசி">
+            <i class="fas fa-microphone" style="font-size: 24px; color: #333;" id="start-btn1"></i>
+
+
+         </div>
+         <br>
+         <div class="row">
+            <a class="label">நட்சத்திரம்</a>
+            <input type="text" id="result2" placeholder="Enter நட்சத்திரம்">
+            <i class="fas fa-microphone" style="font-size: 24px; color: #333;" id="start-btn2"></i>
+
+         </div>
+         <div class="row">
+            <a class="label">திசையின் பயணம் (நட்சத்திர பயணம்)</a>
+            <textarea id="voiceTextarea" placeholder="" ></textarea>
+         </div>
+        
+         <div class="row">
+            <a class="label">படைப்பின் நோக்கம்</a>
+            <textarea id="voiceTextarea" placeholder="" ></textarea>
+         </div>
+         <div class="row">
+            <a class="label">கிரகப்பண்பு</a> <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+            </div>
+            <div class="row">
+                <a class="label">கொடுப்பினை</a> <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+                </div>
+                <div class="row">
+                    <a class="label">தடுப்பவை</a> <textarea class="cusarea"id="voiceTextarea" placeholder="" ></textarea>
+                    </div>
+        </div>
+    </div>
+    <button id="printButton" onclick="printContainer()">Print Content</button>
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const resultInput = document.getElementById('result');
+
+        // Check if the browser supports Speech Recognition
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            resultInput.value = "Sorry, your browser doesn't support Speech Recognition.";
+            startBtn.disabled = true;
+        } else {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ta-IN'; // Tamil language
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            startBtn.onclick = () => {
+                resultInput.value = "Listening...";
+                try {
+                    recognition.start();
+                } catch (error) {
+                    resultInput.value = `Error: ${error.message}. Please try refreshing the page.`;
+                }
+            };
+
+            // Capture the recognized speech
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                resultInput.value = transcript;
+            };
+
+            // Handle errors
+            recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    resultInput.value = "Permission to use microphone denied. Please allow access.";
+                } else {
+                    resultInput.value = `Recognition error: ${event.error}`;
+                }
+            };
+
+            // Stop recognition if no speech is detected
+            recognition.onspeechend = () => {
+                recognition.stop();
+                
+            };
+        }
+
+
+        //
+        const startBtn1 = document.getElementById('start-btn1');
+        const resultInput1 = document.getElementById('result1');
+
+        // Check if the browser supports Speech Recognition
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            resultInput1.value = "Sorry, your browser doesn't support Speech Recognition.";
+            startBtn1.disabled = true;
+        } else {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ta-IN'; // Tamil language
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            startBtn1.onclick = () => {
+                resultInput1.value = "Listening...";
+                try {
+                    recognition.start();
+                } catch (error) {
+                    resultInput1.value = `Error: ${error.message}. Please try refreshing the page.`;
+                }
+            };
+
+            // Capture the recognized speech
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                resultInput1.value = transcript;
+            };
+
+            // Handle errors
+            recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    resultInput1.value = "Permission to use microphone denied. Please allow access.";
+                } else {
+                    resultInput1.value = `Recognition error: ${event.error}`;
+                }
+            };
+
+            // Stop recognition if no speech is detected
+            recognition.onspeechend = () => {
+                recognition.stop();
+                
+            };
+        }
+
+        //2
+         const startBtn2 = document.getElementById('start-btn1');
+        const resultInput2 = document.getElementById('result1');
+
+        // Check if the browser supports Speech Recognition
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            resultInput2.value = "Sorry, your browser doesn't support Speech Recognition.";
+            startBtn2.disabled = true;
+        } else {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ta-IN'; // Tamil language
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            startBtn2.onclick = () => {
+                resultInput2.value = "Listening...";
+                try {
+                    recognition.start();
+                } catch (error) {
+                    resultInput2.value = `Error: ${error.message}. Please try refreshing the page.`;
+                }
+            };
+
+            // Capture the recognized speech
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                resultInput2.value = transcript;
+            };
+
+            // Handle errors
+            recognition.onerror = (event) => {
+                if (event.error === 'not-allowed') {
+                    resultInput2.value = "Permission to use microphone denied. Please allow access.";
+                } else {
+                    resultInput2.value = `Recognition error: ${event.error}`;
+                }
+            };
+
+            // Stop recognition if no speech is detected
+            recognition.onspeechend = () => {
+                recognition.stop();
+                
+            };
+        }
+    </script>
+</body>
+</html>
