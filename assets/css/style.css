@@ -1999,6 +1999,9 @@ body.drawer-open {
    ========================================================================== */
 
 .card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background-color: var(--bg-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -2014,32 +2017,56 @@ body.drawer-open {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .grid-4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
+.booking-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.booking-split > *,
+.form-grid > *,
+.birthplace-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .booking-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
 }
 
 @media (max-width: 680px) {
   .grid-4,
   .grid-3,
   .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2586,6 +2613,8 @@ body.drawer-open {
 
 /* Forms */
 .form-card {
+  min-width: 0;
+  max-width: 100%;
   background-color: var(--bg-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -2626,6 +2655,8 @@ body.drawer-open {
 
 .form-control {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: var(--touch-min);
   padding: 10px 14px;
   border-radius: var(--radius-sm);
@@ -2650,10 +2681,22 @@ textarea.form-control {
 
 @media (max-width: 680px) {
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .form-card {
-    padding: 22px 18px;
+    padding: 20px 15px;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  .filter-pills {
+    max-width: 100%;
+    gap: 8px;
+  }
+  .filter-pill {
+    max-width: 100%;
+    padding: 8px 13px;
+    font-size: 0.82rem;
   }
 }
 
@@ -2745,10 +2788,22 @@ textarea.form-control {
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
   color: var(--ink-secondary);
 }
 
+.prose-list li > span,
+.prose-list li > div,
+.prose-list li a {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .prose-list li i {
+  flex-shrink: 0;
   color: var(--accent);
   margin-top: 5px;
 }
