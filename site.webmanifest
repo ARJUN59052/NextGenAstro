@@ -1,0 +1,16 @@
+{
+  "name": "Nextgen Astro Numero Visions",
+  "short_name": "Nextgen Astro",
+  "description": "Vedic Astrology, Nakshatra Numerology, Lahiri Sidereal Marriage Matching, Vastu, and Certified Gemstones.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EFE9F6",
+  "theme_color": "#EFE9F6",
+  "icons": [
+    {
+      "src": "assets/images/brand-logo.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    }
+  ]
+}

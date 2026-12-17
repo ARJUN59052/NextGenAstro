@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.NextGenAstro.com/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/vedic-sanctum.jpg</image:loc>
+      <image:title>Panchabhudha, Navagraha &amp; Nakshatra Synthesis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/brand-logo.png</image:loc>
+      <image:title>Nextgen Astro Numero Visions Emblem</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/journey-coordinates.jpg</image:loc>
+      <image:title>Sidereal Vedic Birth Chart &amp; Brass Astrolabe</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/journey-pyramid.jpg</image:loc>
+      <image:title>Baskara Sacred Numerology Pyramid &amp; Panchangam Wheel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/journey-remedies.jpg</image:loc>
+      <image:title>Planetary Gemstones &amp; Sri Yantra Remedial Curation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.NextGenAstro.com/assets/images/consultation-blueprint.jpg</image:loc>
+      <image:title>Celestial Zodiac Armillary Sphere in Lavender Nebula Clouds</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -111,7 +111,7 @@
     }
 
     const stage = document.getElementById("heroVisualStage");
-    if (stage && typeof root.ScrollTrigger !== "undefined") {
+    if (stage && root.innerWidth >= 960 && typeof root.ScrollTrigger !== "undefined") {
       gsap.to(stage, {
         y: -36,
         ease: "none",
@@ -170,19 +170,6 @@
       });
     }
 
-    const achievementCards = document.querySelectorAll("#achievementsGrid .achievement-card");
-    if (achievementCards.length) {
-      gsap.from(achievementCards, {
-        y: 20,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.06,
-        ease: EASE_LUX,
-        clearProps: "transform,opacity",
-        scrollTrigger: stDefaults("#achievementsGrid")
-      });
-    }
-
     // #journey Sequential 01-02-03 + top golden progress line scaleX
     const journeySteps = document.querySelectorAll(".journey-step");
     if (journeySteps.length) {
@@ -214,19 +201,21 @@
     // #packages Stagger + Center Monthly Package elevated spring entrance
     const pkgCards = document.querySelectorAll("#packagesGrid .pricing-card");
     if (pkgCards.length) {
+      const canScaleFeatured = root.innerWidth >= 1024;
       pkgCards.forEach((card, idx) => {
         const isFeatured = card.classList.contains("featured-tier");
+        const targetScale = isFeatured && canScaleFeatured ? 1.02 : 1;
         gsap.fromTo(
           card,
-          { y: 26, opacity: 0, scale: isFeatured ? 0.96 : 1 },
+          { y: 26, opacity: 0, scale: isFeatured && canScaleFeatured ? 0.96 : 1 },
           {
             y: 0,
             opacity: 1,
-            scale: isFeatured ? 1.02 : 1,
+            scale: targetScale,
             duration: isFeatured ? 0.85 : 0.65,
             delay: idx * 0.1,
             ease: isFeatured ? "back.out(1.4)" : EASE_LUX,
-            clearProps: isFeatured ? "opacity" : "transform,opacity",
+            clearProps: isFeatured && canScaleFeatured ? "opacity" : "transform,opacity",
             scrollTrigger: stDefaults("#packagesGrid")
           }
         );
@@ -438,13 +427,392 @@
     );
   }
 
+  function initCosmicAmbientCanvas() {
+    if (prefersReducedMotion()) return;
+    const canvas = document.getElementById("cosmicAmbientCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let nebulaPuffs = [];
+    let stars = [];
+    let beaconStars = [];
+    let dustMotes = [];
+    let shootingStars = [];
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothPtrX = 0;
+    let smoothPtrY = 0;
+    let lastFrameAt = 0;
+    let nextMeteorAt = 0;
+    let rafId = null;
+
+    // Pre-rendered offscreen soft sprites (zero per-frame gradient allocations)
+    function makeRadialSprite(size, stops) {
+      const off = document.createElement("canvas");
+      off.width = size;
+      off.height = size;
+      const octx = off.getContext("2d");
+      if (!octx) return off;
+      const half = size / 2;
+      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+      for (let i = 0; i < stops.length; i++) {
+        grad.addColorStop(stops[i][0], stops[i][1]);
+      }
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, size, size);
+      return off;
+    }
+
+    const sprites = {
+      nebulaPeach: makeRadialSprite(224, [
+        [0, "rgba(255, 206, 174, 0.48)"],
+        [0.36, "rgba(224, 152, 98, 0.22)"],
+        [0.72, "rgba(232, 178, 214, 0.08)"],
+        [1, "rgba(232, 178, 214, 0)"]
+      ]),
+      nebulaPearl: makeRadialSprite(224, [
+        [0, "rgba(255, 252, 255, 0.58)"],
+        [0.34, "rgba(246, 238, 255, 0.26)"],
+        [0.7, "rgba(220, 200, 248, 0.08)"],
+        [1, "rgba(220, 200, 248, 0)"]
+      ]),
+      nebulaOrchid: makeRadialSprite(224, [
+        [0, "rgba(148, 110, 208, 0.30)"],
+        [0.44, "rgba(172, 138, 224, 0.14)"],
+        [0.78, "rgba(172, 138, 224, 0.04)"],
+        [1, "rgba(172, 138, 224, 0)"]
+      ]),
+      starPearl: makeRadialSprite(48, [
+        [0, "rgba(255, 255, 255, 1)"],
+        [0.14, "rgba(238, 242, 255, 0.92)"],
+        [0.34, "rgba(156, 134, 212, 0.32)"],
+        [0.64, "rgba(128, 96, 188, 0.10)"],
+        [1, "rgba(128, 96, 188, 0)"]
+      ]),
+      starAmber: makeRadialSprite(48, [
+        [0, "rgba(255, 252, 246, 1)"],
+        [0.15, "rgba(255, 220, 184, 0.92)"],
+        [0.38, "rgba(212, 136, 78, 0.44)"],
+        [0.68, "rgba(158, 83, 39, 0.14)"],
+        [1, "rgba(158, 83, 39, 0)"]
+      ]),
+      starViolet: makeRadialSprite(48, [
+        [0, "rgba(255, 253, 255, 1)"],
+        [0.15, "rgba(226, 206, 255, 0.88)"],
+        [0.4, "rgba(142, 98, 212, 0.38)"],
+        [0.7, "rgba(114, 70, 178, 0.10)"],
+        [1, "rgba(114, 70, 178, 0)"]
+      ])
+    };
+
+    function buildScene() {
+      const isCompact = width < 768;
+
+      // Soft atmospheric nebula vapor drifting diagonally along the nebula rift
+      const puffSprites = [sprites.nebulaPeach, sprites.nebulaPearl, sprites.nebulaOrchid];
+      const puffCount = isCompact ? 6 : 10;
+      nebulaPuffs = Array.from({ length: puffCount }, (_, idx) => {
+        const t = idx / Math.max(1, puffCount - 1);
+        return {
+          sprite: puffSprites[idx % puffSprites.length],
+          x: width * (0.05 + t * 0.9) + (Math.random() - 0.5) * 140,
+          y: height * (0.82 - t * 0.62) + (Math.random() - 0.5) * 120,
+          radius: (isCompact ? 180 : 260) + Math.random() * 140,
+          vx: 0.22 + Math.random() * 0.16,
+          vy: -(0.11 + Math.random() * 0.09),
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.0007 + Math.random() * 0.0005,
+          baseAlpha: 0.38 + Math.random() * 0.22,
+          depth: 0.25 + Math.random() * 0.4
+        };
+      });
+
+      // Multi-depth distant telescopic stars with natural scintillation & 3D parallax drift
+      const starSprites = [sprites.starPearl, sprites.starPearl, sprites.starAmber, sprites.starViolet];
+      const starCount = isCompact ? 54 : 108;
+      stars = Array.from({ length: starCount }, (_, idx) => {
+        const depth = 0.22 + Math.random() * 0.85;
+        return {
+          sprite: starSprites[idx % starSprites.length],
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: (6 + depth * 8) * (0.85 + Math.random() * 0.45),
+          vx: 0.06 + depth * 0.22,
+          vy: -(0.03 + depth * 0.12),
+          depth,
+          phaseA: Math.random() * Math.PI * 2,
+          phaseB: Math.random() * Math.PI * 2,
+          freqA: 0.0014 + Math.random() * 0.002,
+          freqB: 0.0024 + Math.random() * 0.0028,
+          baseAlpha: 0.48 + depth * 0.46
+        };
+      });
+
+      // Sparse primary beacon stars with natural optical diffraction spikes
+      const beaconCount = isCompact ? 4 : 6;
+      beaconStars = Array.from({ length: beaconCount }, (_, idx) => ({
+        sprite: idx % 2 === 0 ? sprites.starPearl : sprites.starAmber,
+        x: width * (0.12 + (idx / beaconCount) * 0.78 + (Math.random() - 0.5) * 0.07),
+        y: height * (0.14 + Math.random() * 0.68),
+        haloSize: 28 + Math.random() * 14,
+        spikeLen: 14 + Math.random() * 9,
+        vx: 0.09 + Math.random() * 0.08,
+        vy: -(0.05 + Math.random() * 0.04),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.0014 + Math.random() * 0.001,
+        depth: 0.55 + Math.random() * 0.35,
+        tint: idx % 2 === 0 ? "255, 255, 255" : "212, 136, 78"
+      }));
+
+      // Microscopic ambient cosmic stardust motes floating in laminar flow
+      const dustCount = isCompact ? 28 : 54;
+      dustMotes = Array.from({ length: dustCount }, (_, idx) => {
+        const depth = 0.45 + Math.random() * 0.75;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + Math.random() * 1.1,
+          vx: 0.16 + Math.random() * 0.24,
+          vy: -(0.08 + Math.random() * 0.16),
+          swayAmp: 0.18 + Math.random() * 0.24,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.0016 + Math.random() * 0.0018,
+          depth,
+          warm: idx % 2 === 0
+        };
+      });
+    }
+
+    function resizeCanvas() {
+      width = root.innerWidth || 1280;
+      height = root.innerHeight || 720;
+      dpr = Math.min(root.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildScene();
+    }
+
+    function spawnShootingStar() {
+      const fromRight = Math.random() > 0.3;
+      const startX = fromRight
+        ? width * (0.45 + Math.random() * 0.48)
+        : width * (0.1 + Math.random() * 0.4);
+      const startY = height * (0.04 + Math.random() * 0.28);
+      const speed = 7.5 + Math.random() * 3.5;
+      const angle = fromRight ? (2.56 + Math.random() * 0.22) : (0.36 + Math.random() * 0.22);
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        tailScale: 10 + Math.random() * 4,
+        life: 0,
+        maxLife: 540 + Math.random() * 240
+      });
+    }
+
+    function wrapCoord(val, span, pad) {
+      const total = span + pad * 2;
+      return ((((val + pad) % total) + total) % total) - pad;
+    }
+
+    function render(now) {
+      if (document.hidden) {
+        rafId = null;
+        lastFrameAt = 0;
+        return;
+      }
+
+      const dt = lastFrameAt ? Math.min(33, now - lastFrameAt) : 16.67;
+      const dtFactor = dt / 16.67;
+      lastFrameAt = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Silky camera damping toward pointer
+      const ptrLerp = 1 - Math.pow(0.94, dtFactor);
+      smoothPtrX += (pointerX - smoothPtrX) * ptrLerp;
+      smoothPtrY += (pointerY - smoothPtrY) * ptrLerp;
+      const scrollY = root.scrollY || 0;
+
+      // 1. Soft atmospheric nebula cloud puffs drifting along the light nebula rift
+      for (let i = 0; i < nebulaPuffs.length; i++) {
+        const p = nebulaPuffs[i];
+        p.x += p.vx * dtFactor;
+        p.y += p.vy * dtFactor;
+        p.phase += p.pulseSpeed * dt;
+
+        const pad = p.radius;
+        const drawX = wrapCoord(p.x + smoothPtrX * p.depth, width, pad);
+        const drawY = wrapCoord(p.y - scrollY * 0.028 * p.depth + smoothPtrY * p.depth, height, pad);
+        const breath = 0.76 + 0.24 * Math.sin(p.phase);
+
+        ctx.globalAlpha = p.baseAlpha * breath;
+        ctx.drawImage(p.sprite, drawX - p.radius, drawY - p.radius, p.radius * 2, p.radius * 2);
+      }
+
+      // 2. Multi-depth twinkling stars with soft radial diffraction haloes
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.x += s.vx * dtFactor;
+        s.y += s.vy * dtFactor;
+        s.phaseA += s.freqA * dt;
+        s.phaseB += s.freqB * dt;
+
+        const drawX = wrapCoord(s.x + smoothPtrX * s.depth, width, 16);
+        const drawY = wrapCoord(s.y - scrollY * 0.05 * s.depth + smoothPtrY * s.depth, height, 16);
+        const scint = 0.58 + 0.26 * Math.sin(s.phaseA) + 0.16 * Math.cos(s.phaseB);
+        const sz = s.size * (0.92 + 0.1 * Math.sin(s.phaseA));
+
+        ctx.globalAlpha = Math.max(0.22, Math.min(1, s.baseAlpha * scint));
+        ctx.drawImage(s.sprite, drawX - sz * 0.5, drawY - sz * 0.5, sz, sz);
+      }
+
+      // 3. Rare Sirius-class primary stars with subtle tapered diffraction cross-rays
+      for (let b = 0; b < beaconStars.length; b++) {
+        const st = beaconStars[b];
+        st.x += st.vx * dtFactor;
+        st.y += st.vy * dtFactor;
+        st.phase += st.speed * dt;
+        const drawX = wrapCoord(st.x + smoothPtrX * st.depth, width, 32);
+        const drawY = wrapCoord(st.y - scrollY * 0.06 * st.depth + smoothPtrY * st.depth, height, 32);
+        const pulse = 0.72 + 0.28 * Math.sin(st.phase);
+        const halo = st.haloSize * (0.94 + 0.08 * Math.sin(st.phase));
+
+        ctx.globalAlpha = 0.92 * pulse;
+        ctx.drawImage(st.sprite, drawX - halo * 0.5, drawY - halo * 0.5, halo, halo);
+
+        const len = st.spikeLen * (0.85 + 0.18 * pulse);
+        const rayGradH = ctx.createLinearGradient(drawX - len, drawY, drawX + len, drawY);
+        rayGradH.addColorStop(0, `rgba(${st.tint}, 0)`);
+        rayGradH.addColorStop(0.5, `rgba(${st.tint}, ${(0.78 * pulse).toFixed(3)})`);
+        rayGradH.addColorStop(1, `rgba(${st.tint}, 0)`);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = rayGradH;
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        ctx.moveTo(drawX - len, drawY);
+        ctx.lineTo(drawX + len, drawY);
+        ctx.stroke();
+
+        const rayGradV = ctx.createLinearGradient(drawX, drawY - len, drawX, drawY + len);
+        rayGradV.addColorStop(0, `rgba(${st.tint}, 0)`);
+        rayGradV.addColorStop(0.5, `rgba(${st.tint}, ${(0.78 * pulse).toFixed(3)})`);
+        rayGradV.addColorStop(1, `rgba(${st.tint}, 0)`);
+        ctx.strokeStyle = rayGradV;
+        ctx.beginPath();
+        ctx.moveTo(drawX, drawY - len);
+        ctx.lineTo(drawX, drawY + len);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.96 * pulse).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(drawX, drawY, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Microscopic ambient stardust motes drifting smoothly through cosmic light
+      for (let d = 0; d < dustMotes.length; d++) {
+        const m = dustMotes[d];
+        m.swayPhase += m.swaySpeed * dt;
+        m.x += (m.vx + Math.sin(m.swayPhase) * m.swayAmp * 0.22) * dtFactor;
+        m.y += (m.vy + Math.cos(m.swayPhase * 0.8) * m.swayAmp * 0.14) * dtFactor;
+
+        const drawX = wrapCoord(m.x + smoothPtrX * m.depth * 1.15, width, 12);
+        const drawY = wrapCoord(m.y - scrollY * 0.075 * m.depth + smoothPtrY * m.depth * 1.15, height, 12);
+        const fade = 0.34 + 0.42 * (0.5 + 0.5 * Math.sin(m.swayPhase));
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = m.warm
+          ? `rgba(212, 136, 78, ${fade.toFixed(3)})`
+          : `rgba(255, 252, 255, ${(fade * 1.18).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(drawX, drawY, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 5. Realistic distant shooting stars with curved arc & tapered plasma trails
+      if (!nextMeteorAt) nextMeteorAt = now + 1000;
+      if (now >= nextMeteorAt) {
+        spawnShootingStar();
+        nextMeteorAt = now + 4500 + Math.random() * 4000;
+      }
+
+      for (let s = shootingStars.length - 1; s >= 0; s--) {
+        const mt = shootingStars[s];
+        mt.vy += 0.014 * dtFactor;
+        mt.x += mt.vx * dtFactor;
+        mt.y += mt.vy * dtFactor;
+        mt.life += dt;
+        if (mt.life >= mt.maxLife) {
+          shootingStars.splice(s, 1);
+          continue;
+        }
+
+        const progress = mt.life / mt.maxLife;
+        const alpha = Math.pow(Math.sin(progress * Math.PI), 0.8) * 0.92;
+        const tailX = mt.x - mt.vx * mt.tailScale;
+        const tailY = mt.y - mt.vy * mt.tailScale;
+
+        const tailGrad = ctx.createLinearGradient(tailX, tailY, mt.x, mt.y);
+        tailGrad.addColorStop(0, "rgba(158, 83, 39, 0)");
+        tailGrad.addColorStop(0.55, `rgba(212, 136, 78, ${(alpha * 0.65).toFixed(3)})`);
+        tailGrad.addColorStop(1, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = 2.0;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(mt.x, mt.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprites.starAmber, mt.x - 11, mt.y - 11, 22, 22);
+      }
+
+      ctx.globalAlpha = 1;
+      rafId = root.requestAnimationFrame(render);
+    }
+
+    resizeCanvas();
+    let resizeTimer = null;
+    root.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeCanvas, 180);
+    }, { passive: true });
+
+    root.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      pointerX = ((e.clientX / (width || 1)) - 0.5) * -14;
+      pointerY = ((e.clientY / (height || 1)) - 0.5) * -10;
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !rafId) {
+        lastFrameAt = 0;
+        rafId = root.requestAnimationFrame(render);
+      }
+    });
+
+    rafId = root.requestAnimationFrame(render);
+  }
+
   function init() {
     if (hasGsap()) {
       root.gsap.defaults({ force3D: true });
     }
     if (hasGsap() && typeof root.ScrollTrigger !== "undefined") {
       root.gsap.registerPlugin(root.ScrollTrigger);
+      root.ScrollTrigger.config({ ignoreMobileResize: true });
     }
+    initCosmicAmbientCanvas();
     if (hasGsap() && typeof root.Flip !== "undefined") {
       root.gsap.registerPlugin(root.Flip);
     }

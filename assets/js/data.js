@@ -399,38 +399,5 @@ window.ASTRO_DATA = {
       focus: "intuitive reflection, creative peace, and spiritual devotion",
       svg: '<path d="M14.5 13C19.5 18.5 19.5 29.5 14.5 35M33.5 13C28.5 18.5 28.5 29.5 33.5 35M11.5 24H36.5" stroke-linecap="round"/>'
     }
-  ],
-
-  achievements: [
-    {
-      id: "ghpu-doctorate-2021",
-      title: "Doctor of Astrology — Honorary Doctorate",
-      organization: "Global Human Peace University",
-      year: "2021",
-      category: "Award Ceremony",
-      imageUrl: "assets/images/achievements/doctorate-award-2021.jpg",
-      focusPosition: "center 18%",
-      caption: "Conferred on April 10, 2021 during the International Peace Conference & Convocation Ceremony in recognition of 20+ years of Vedic Astrology & Nakshatra Numerology research."
-    },
-    {
-      id: "ghpu-certificate-folio-2021",
-      title: "Doctorate Charter & Official Seal Folio",
-      organization: "Global Human Peace University",
-      year: "2021",
-      category: "Certification",
-      imageUrl: "assets/images/achievements/doctorate-certificate-2021.jpg",
-      focusPosition: "center center",
-      caption: "Official dual-leaf Doctorate Charter and Peace University gold medal conferred to Dr. R. Kowsalya at the 2021 Convocation ceremony."
-    },
-    {
-      id: "ipc-stage-honors-2021",
-      title: "Convocation Sash & Gold Medal Investiture",
-      organization: "International Peace Conference",
-      year: "2021",
-      category: "Media & Events",
-      imageUrl: "assets/images/achievements/peace-conference-honors-2021.jpg",
-      focusPosition: "center 16%",
-      caption: "On-stage medal investiture honoring distinguished service in Vedic horoscope counseling, family guidance, and spiritual numerology."
-    }
   ]
 };
