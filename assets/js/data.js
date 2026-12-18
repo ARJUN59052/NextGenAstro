@@ -10,7 +10,7 @@ window.ASTRO_DATA = {
     email: "support@nextgenastronumerovisions.com",
     phoneDisplay: "+91 74490 77999",
     consultationWhatsapp: "917449077999",
-    gemstoneWhatsapp: "918098454133",
+    gemstoneWhatsapp: "917449077999",
     timings: "11:00 AM - 08:00 PM",
     workingDays: "Monday to Saturday"
   },
@@ -125,23 +125,27 @@ window.ASTRO_DATA = {
   packages: [
     {
       id: "daily-timings",
-      title: "Daily Good & Bad Timings",
+      title: "Daily Good & Bad Timings (For a Month)",
       price: "Rs. 14,999 /-",
-      description: "Receive daily planetary timing alerts to plan auspicious actions and avoid pitfalls.",
+      usdPrice: "$179 USD",
+      description: "Receive a full month of daily planetary timing alerts to plan auspicious actions and avoid pitfalls.",
       cta: "Select Daily Alerts",
       featured: false,
       features: [
+        "Valid for 1 full month",
         "24/7 Panchang & Rahu Kaal Alerts"
       ]
     },
     {
       id: "monthly-package",
-      title: "Monthly Package",
+      title: "Monthly Package (For 6 Months)",
       price: "Rs. 49,999 /-",
-      description: "Designed for seekers needing ongoing weekly guidance and short-term decision clarity.",
-      cta: "Select Monthly Plan",
+      usdPrice: "$589 USD",
+      description: "Designed for seekers needing ongoing 6-month weekly guidance and continuous decision clarity.",
+      cta: "Select 6-Month Plan",
       featured: false,
       features: [
+        "Valid for 6 months",
         "Daily Good time and Bad time",
         "Weekly once 30 min call consultation",
         "Avail any 2 services for free"
@@ -150,7 +154,8 @@ window.ASTRO_DATA = {
     {
       id: "annual-package",
       title: "Annual Package",
-      price: "Rs. 3,49,999 /-",
+      price: "Rs. 1,99,999 /-",
+      usdPrice: "$2,359 USD",
       description: "Comprehensive year-long astrological tracking, consultations, and gemstone support.",
       cta: "Select Annual Plan",
       featured: false,
@@ -165,30 +170,15 @@ window.ASTRO_DATA = {
   ],
 
   gemstones: [
-    { id: 1, name: "Yellow Sapphire (Pukhraj)", planet: "Jupiter (Guru)", category: "precious", image: "assets/images/stones/yellow-sapphire.png", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 2, name: "Blue Sapphire (Neelam)", planet: "Saturn (Shani)", category: "precious", image: "assets/images/stones/blue-sapphire.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 12,000.00", rating: "5.0" },
-    { id: 3, name: "Ruby (Manik)", planet: "Sun (Surya)", category: "precious", image: "assets/images/stones/ruby.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 4, name: "Emerald (Panna Stone)", planet: "Mercury (Budha)", category: "precious", image: "assets/images/stones/emerald.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 5, name: "Red Coral (Moonga)", planet: "Mars (Mangal)", category: "precious", image: "assets/images/stones/red-coral.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 6, name: "Opal (Dudhiya Pathar)", planet: "Venus (Shukra)", category: "semi-precious", image: "assets/images/stones/opal.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 7, name: "Hessonite (Gomed)", planet: "Rahu", category: "precious", image: "assets/images/stones/hessonite.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 8, name: "Pearl Stone (Moti)", planet: "Moon (Chandra)", category: "precious", image: "assets/images/stones/pearl.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 9, name: "Amethyst (Kathela / Jamunia)", planet: "Saturn (Shani)", category: "semi-precious", image: "assets/images/stones/amethyst.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 10, name: "Brown Jasper", planet: "Earth & Grounding", category: "semi-precious", image: "assets/images/stones/brown-jasper.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 11, name: "Turquoise (Firoza)", planet: "Jupiter / Venus", category: "semi-precious", image: "assets/images/stones/turquoise.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 12, name: "Garnet (Tamra)", planet: "Sun / Mars", category: "semi-precious", image: "assets/images/stones/garnet.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 13, name: "Lapis Lazuli", planet: "Saturn (Shani)", category: "semi-precious", image: "assets/images/stones/lapis-lazuli.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 14, name: "Cat's Eye (Lehsunia)", planet: "Ketu", category: "precious", image: "assets/images/stones/cats-eye.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 15, name: "Peridot", planet: "Mercury (Budha)", category: "semi-precious", image: "assets/images/stones/peridot.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 16, name: "Pitambari Neelam (Bicolor Sapphire)", planet: "Jupiter & Saturn", category: "precious", image: "assets/images/stones/pitambari-neelam.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 17, name: "Iolite (Neeli)", planet: "Saturn (Shani)", category: "semi-precious", image: "assets/images/stones/iolite.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 18, name: "Moonstone (Blue Sheen)", planet: "Moon (Chandra)", category: "semi-precious", image: "assets/images/stones/moonstone.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 19, name: "Fresh Water Pearl", planet: "Moon (Chandra)", category: "semi-precious", image: "assets/images/stones/freshwater-pearl.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 20, name: "Tiger Eye Gemstone", planet: "Sun & Mars", category: "semi-precious", image: "assets/images/stones/tiger-eye.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 21, name: "Citrine (Sunela)", planet: "Jupiter (Guru)", category: "semi-precious", image: "assets/images/stones/citrine.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 22, name: "South Sea Pearl", planet: "Moon (Chandra)", category: "precious", image: "assets/images/stones/south-sea-pearl.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 23, name: "Zircon (Jarkan)", planet: "Venus (Shukra)", category: "semi-precious", image: "assets/images/stones/zircon.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
-    { id: 24, name: "Semi-Precious Stones", planet: "Custom Planetary Match", category: "semi-precious", image: "assets/images/stones/semi-precious.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" }
+    { id: 1, name: "Manikkam", planet: "Sun", category: "precious", image: "assets/images/stones/ruby.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 2, name: "Muthu", planet: "Moon", category: "planetary", image: "assets/images/stones/pearl.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 3, name: "Manjalpushparagam", planet: "Jupiter", category: "precious", image: "assets/images/stones/yellow-sapphire.png", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 4, name: "Komedhagam", planet: "Rahu", category: "planetary", image: "assets/images/stones/hessonite.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 5, name: "Maragatham", planet: "Mercury", category: "precious", image: "assets/images/stones/emerald.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 6, name: "Vairam", planet: "Venus", category: "precious", image: "assets/images/stones/zircon.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 7, name: "Vaiduriyam", planet: "Kethu", category: "planetary", image: "assets/images/stones/cats-eye.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" },
+    { id: 8, name: "Neelam (Blue Sapphire)", planet: "Saturn", category: "precious", image: "assets/images/stones/blue-sapphire.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 12,000.00", rating: "5.0" },
+    { id: 9, name: "Pavalam", planet: "Mars", category: "planetary", image: "assets/images/stones/red-coral.jpg", price: "Rs. 9,450.00", oldPrice: "Rs. 10,000.00", rating: "5.0" }
   ],
 
   countries: [

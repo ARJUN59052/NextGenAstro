@@ -47,7 +47,7 @@
 
   /* Light Mode Tokens (Synced to Cosmic Nebula Lilac, Amethyst & Rose-Amber Starlight) */
   --bg-canvas: #EFE9F6;
-  --bg-surface: rgba(252, 249, 255, 0.72);
+  --bg-surface: rgba(252, 249, 255, 0.85);
   --bg-surface-solid: #FAF6FF;
   --bg-subtle: #E4DAEF;
   --bg-emphasis: #1D1338;
@@ -118,7 +118,7 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: -4%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background-color: var(--bg-canvas);
@@ -126,8 +126,7 @@ body::before {
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  will-change: transform;
-  animation: cosmicNebulaDrift 68s ease-in-out infinite alternate;
+  transform: translate3d(0, 0, 0);
 }
 
 .cosmic-ambient-canvas {
@@ -190,13 +189,6 @@ ul {
   position: relative;
   overflow: hidden;
   padding: 26px 0 38px;
-  scroll-margin-top: 84px;
-}
-
-.section-horoscope {
-  padding: 46px 0;
-  border-top: 1px solid var(--border-hairline);
-  background-color: rgba(228, 218, 239, 0.38);
   scroll-margin-top: 84px;
 }
 
@@ -1254,8 +1246,6 @@ body.drawer-open {
   padding: 13px 14px;
   border-radius: var(--radius-md);
   background-color: var(--bg-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-hairline);
   transition: border-color 0.22s ease, transform 0.22s ease;
 }
@@ -1354,8 +1344,6 @@ body.drawer-open {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-accent);
   color: var(--ink-primary);
   font-family: var(--font-sans);
@@ -1575,356 +1563,7 @@ body.drawer-open {
   }
 }
 
-/* ==========================================================================
-   Daily Horoscope & Rashi Pillars
-   ========================================================================== */
-
-.horoscope-periods {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 5px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-pill);
-}
-
-.horoscope-tab-pill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-fill);
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, width;
-}
-
-.horoscope-period-btn {
-  position: relative;
-  z-index: 1;
-  min-height: var(--touch-min);
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  border: none;
-  background-color: transparent;
-  color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.horoscope-period-btn:hover {
-  color: var(--ink-primary);
-}
-
-.horoscope-period-btn.active {
-  color: #161B33;
-}
-
-.rashi-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: var(--space-6);
-}
-
-.rashi-active-frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  pointer-events: none;
-  border: 2px solid var(--accent);
-  outline: 1px solid var(--border-accent);
-  outline-offset: -4px;
-  border-radius: var(--radius-md);
-  background-color: var(--accent-soft);
-  opacity: 0;
-  will-change: transform, width;
-}
-
-.rashi-card {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 112px;
-  padding: 14px 4px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  text-align: center;
-  font-family: var(--font-sans);
-  scroll-snap-align: start;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.rashi-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-accent);
-  background-color: var(--bg-canvas);
-}
-
-.rashi-card.active {
-  background-color: transparent;
-  border-color: transparent;
-}
-
-.slot-roll-clip {
-  overflow: hidden;
-  display: block;
-}
-
-.rashi-emblem-wrap {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-primary);
-  margin-bottom: 4px;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.rashi-card:hover .rashi-emblem-wrap {
-  border-color: var(--border-accent);
-  color: var(--accent);
-}
-
-.rashi-card.active .rashi-emblem-wrap {
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
-}
-
-.rashi-emblem-svg {
-  width: 24px;
-  height: 24px;
-}
-
-.rashi-emblem-lg {
-  width: 62px;
-  height: 62px;
-  flex-shrink: 0;
-  margin-bottom: 0;
-  background-color: var(--bg-subtle);
-  border-color: var(--border-accent);
-  color: var(--accent);
-}
-
-.rashi-emblem-lg .rashi-emblem-svg {
-  width: 34px;
-  height: 34px;
-}
-
-.rashi-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.rashi-vedic {
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.rashi-card.active .rashi-vedic {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.horoscope-panel {
-  background-color: var(--bg-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-accent);
-  outline: 1px solid var(--border-hairline);
-  outline-offset: -8px;
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  touch-action: pan-y;
-}
-
-.horoscope-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--border-hairline);
-  margin-bottom: var(--space-4);
-}
-
-.horoscope-sign-summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.horoscope-period-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 2px;
-}
-
-.horoscope-sign-title {
-  font-size: 1.65rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  line-height: 1.15;
-}
-
-.horoscope-sign-title span {
-  color: var(--accent);
-  font-style: italic;
-}
-
-.horoscope-gochara-note {
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-  margin-top: 4px;
-}
-
-.horoscope-meta-chips {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin-bottom: var(--space-5);
-}
-
-.horoscope-meta-chip {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.horoscope-meta-chip span {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 2px;
-}
-
-.horoscope-meta-chip strong {
-  font-size: var(--text-sm);
-  color: var(--ink-primary);
-  font-weight: 600;
-}
-
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: var(--space-5);
-}
-
-.pillar-card {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
-  border-top: 2px solid var(--border-accent);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.pillar-card-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.pillar-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-xs);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--border-accent);
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  flex-shrink: 0;
-}
-
-.pillar-card h4 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.pillar-card p {
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-  line-height: 1.6;
-}
-
-.horoscope-panel-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-hairline);
-}
-
-.horoscope-panel-foot p {
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
-  max-width: 62ch;
-}
-
-@media (max-width: 1120px) {
-  .rashi-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(84px, 1fr);
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-    scroll-snap-type: x proximity;
-  }
-  .rashi-grid::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 @media (max-width: 1024px) {
-  .horoscope-meta-chips {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .pricing-card.featured-tier {
     transform: none !important;
   }
@@ -1941,30 +1580,6 @@ body.drawer-open {
     padding: 6px 12px;
     border-radius: 14px;
     max-width: 100%;
-  }
-  .horoscope-periods {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 4px;
-  }
-  .horoscope-period-btn {
-    padding: 8px 6px;
-    font-size: 0.8rem;
-    text-align: center;
-  }
-  .horoscope-meta-chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .horoscope-meta-chip:last-child {
-    grid-column: 1 / -1;
-  }
-  .pillars-grid {
-    grid-template-columns: 1fr;
-  }
-  .horoscope-panel {
-    padding: 18px 14px;
   }
   .countries-grid {
     flex-wrap: nowrap;
@@ -2002,9 +1617,8 @@ body.drawer-open {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+  contain: layout style;
   background-color: var(--bg-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
   padding: 22px;
@@ -2122,9 +1736,8 @@ body.drawer-open {
   flex-direction: column;
   gap: 14px;
   padding: var(--space-5);
+  contain: layout style;
   background-color: var(--bg-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -2314,11 +1927,22 @@ body.drawer-open {
 }
 
 .package-price {
-  font-family: var(--font-display);
-  font-size: 2rem;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--accent);
   margin: 14px 0 18px;
+}
+
+.package-usd {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  margin-top: 4px;
 }
 
 .package-features {
@@ -2615,9 +2239,8 @@ body.drawer-open {
 .form-card {
   min-width: 0;
   max-width: 100%;
+  contain: layout style;
   background-color: var(--bg-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-hairline);
   outline: 1px solid var(--border-hairline);
   outline-offset: -7px;
@@ -3165,9 +2788,7 @@ textarea.form-control {
 
 /* Footer */
 .site-footer {
-  background-color: rgba(228, 218, 239, 0.68);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(228, 218, 239, 0.84);
   border-top: 1px solid var(--border-hairline);
   padding: 40px 0 22px;
 }

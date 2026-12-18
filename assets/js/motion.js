@@ -25,9 +25,9 @@
       });
 
       lenisInstance = new root.Lenis({
-        lerp: 0.085,
+        lerp: 0.16,
         smoothWheel: true,
-        wheelMultiplier: 0.95,
+        wheelMultiplier: 1.05,
         touchMultiplier: 1.25,
         autoResize: true
       });
@@ -119,7 +119,7 @@
           trigger: "#home",
           start: "top top",
           end: "bottom top",
-          scrub: 0.65
+          scrub: true
         }
       });
     }
@@ -446,6 +446,7 @@
     let pointerY = 0;
     let smoothPtrX = 0;
     let smoothPtrY = 0;
+    let latestScrollY = root.scrollY || 0;
     let lastFrameAt = 0;
     let nextMeteorAt = 0;
     let rafId = null;
@@ -506,7 +507,61 @@
         [0.4, "rgba(142, 98, 212, 0.38)"],
         [0.7, "rgba(114, 70, 178, 0.10)"],
         [1, "rgba(114, 70, 178, 0)"]
-      ])
+      ]),
+      spikeWhite: (function () {
+        const off = document.createElement("canvas");
+        off.width = 64;
+        off.height = 64;
+        const octx = off.getContext("2d");
+        if (!octx) return off;
+        const gH = octx.createLinearGradient(0, 32, 64, 32);
+        gH.addColorStop(0, "rgba(255,255,255,0)");
+        gH.addColorStop(0.5, "rgba(255,255,255,0.85)");
+        gH.addColorStop(1, "rgba(255,255,255,0)");
+        octx.strokeStyle = gH;
+        octx.lineWidth = 1.2;
+        octx.beginPath();
+        octx.moveTo(0, 32);
+        octx.lineTo(64, 32);
+        octx.stroke();
+        const gV = octx.createLinearGradient(32, 0, 32, 64);
+        gV.addColorStop(0, "rgba(255,255,255,0)");
+        gV.addColorStop(0.5, "rgba(255,255,255,0.85)");
+        gV.addColorStop(1, "rgba(255,255,255,0)");
+        octx.strokeStyle = gV;
+        octx.beginPath();
+        octx.moveTo(32, 0);
+        octx.lineTo(32, 64);
+        octx.stroke();
+        return off;
+      })(),
+      spikeAmber: (function () {
+        const off = document.createElement("canvas");
+        off.width = 64;
+        off.height = 64;
+        const octx = off.getContext("2d");
+        if (!octx) return off;
+        const gH = octx.createLinearGradient(0, 32, 64, 32);
+        gH.addColorStop(0, "rgba(212,136,78,0)");
+        gH.addColorStop(0.5, "rgba(212,136,78,0.85)");
+        gH.addColorStop(1, "rgba(212,136,78,0)");
+        octx.strokeStyle = gH;
+        octx.lineWidth = 1.2;
+        octx.beginPath();
+        octx.moveTo(0, 32);
+        octx.lineTo(64, 32);
+        octx.stroke();
+        const gV = octx.createLinearGradient(32, 0, 32, 64);
+        gV.addColorStop(0, "rgba(212,136,78,0)");
+        gV.addColorStop(0.5, "rgba(212,136,78,0.85)");
+        gV.addColorStop(1, "rgba(212,136,78,0)");
+        octx.strokeStyle = gV;
+        octx.beginPath();
+        octx.moveTo(32, 0);
+        octx.lineTo(32, 64);
+        octx.stroke();
+        return off;
+      })()
     };
 
     function buildScene() {
@@ -514,26 +569,26 @@
 
       // Soft atmospheric nebula vapor drifting diagonally along the nebula rift
       const puffSprites = [sprites.nebulaPeach, sprites.nebulaPearl, sprites.nebulaOrchid];
-      const puffCount = isCompact ? 6 : 10;
+      const puffCount = isCompact ? 3 : 5;
       nebulaPuffs = Array.from({ length: puffCount }, (_, idx) => {
         const t = idx / Math.max(1, puffCount - 1);
         return {
           sprite: puffSprites[idx % puffSprites.length],
-          x: width * (0.05 + t * 0.9) + (Math.random() - 0.5) * 140,
-          y: height * (0.82 - t * 0.62) + (Math.random() - 0.5) * 120,
-          radius: (isCompact ? 180 : 260) + Math.random() * 140,
-          vx: 0.22 + Math.random() * 0.16,
-          vy: -(0.11 + Math.random() * 0.09),
+          x: width * (0.08 + t * 0.84) + (Math.random() - 0.5) * 120,
+          y: height * (0.8 - t * 0.58) + (Math.random() - 0.5) * 100,
+          radius: (isCompact ? 140 : 195) + Math.random() * 80,
+          vx: 0.22 + Math.random() * 0.14,
+          vy: -(0.11 + Math.random() * 0.08),
           phase: Math.random() * Math.PI * 2,
           pulseSpeed: 0.0007 + Math.random() * 0.0005,
-          baseAlpha: 0.38 + Math.random() * 0.22,
-          depth: 0.25 + Math.random() * 0.4
+          baseAlpha: 0.34 + Math.random() * 0.20,
+          depth: 0.25 + Math.random() * 0.35
         };
       });
 
       // Multi-depth distant telescopic stars with natural scintillation & 3D parallax drift
       const starSprites = [sprites.starPearl, sprites.starPearl, sprites.starAmber, sprites.starViolet];
-      const starCount = isCompact ? 54 : 108;
+      const starCount = isCompact ? 34 : 62;
       stars = Array.from({ length: starCount }, (_, idx) => {
         const depth = 0.22 + Math.random() * 0.85;
         return {
@@ -553,23 +608,23 @@
       });
 
       // Sparse primary beacon stars with natural optical diffraction spikes
-      const beaconCount = isCompact ? 4 : 6;
+      const beaconCount = isCompact ? 3 : 4;
       beaconStars = Array.from({ length: beaconCount }, (_, idx) => ({
         sprite: idx % 2 === 0 ? sprites.starPearl : sprites.starAmber,
-        x: width * (0.12 + (idx / beaconCount) * 0.78 + (Math.random() - 0.5) * 0.07),
+        spikeSprite: idx % 2 === 0 ? sprites.spikeWhite : sprites.spikeAmber,
+        x: width * (0.14 + (idx / beaconCount) * 0.74 + (Math.random() - 0.5) * 0.07),
         y: height * (0.14 + Math.random() * 0.68),
         haloSize: 28 + Math.random() * 14,
-        spikeLen: 14 + Math.random() * 9,
+        spikeSize: 32 + Math.random() * 16,
         vx: 0.09 + Math.random() * 0.08,
         vy: -(0.05 + Math.random() * 0.04),
         phase: Math.random() * Math.PI * 2,
         speed: 0.0014 + Math.random() * 0.001,
-        depth: 0.55 + Math.random() * 0.35,
-        tint: idx % 2 === 0 ? "255, 255, 255" : "212, 136, 78"
+        depth: 0.55 + Math.random() * 0.35
       }));
 
       // Microscopic ambient cosmic stardust motes floating in laminar flow
-      const dustCount = isCompact ? 28 : 54;
+      const dustCount = isCompact ? 18 : 30;
       dustMotes = Array.from({ length: dustCount }, (_, idx) => {
         const depth = 0.45 + Math.random() * 0.75;
         return {
@@ -590,7 +645,7 @@
     function resizeCanvas() {
       width = root.innerWidth || 1280;
       height = root.innerHeight || 720;
-      dpr = Math.min(root.devicePixelRatio || 1, 2);
+      dpr = Math.min(root.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -638,7 +693,7 @@
       const ptrLerp = 1 - Math.pow(0.94, dtFactor);
       smoothPtrX += (pointerX - smoothPtrX) * ptrLerp;
       smoothPtrY += (pointerY - smoothPtrY) * ptrLerp;
-      const scrollY = root.scrollY || 0;
+      const scrollY = latestScrollY;
 
       // 1. Soft atmospheric nebula cloud puffs drifting along the light nebula rift
       for (let i = 0; i < nebulaPuffs.length; i++) {
@@ -683,32 +738,11 @@
         const drawY = wrapCoord(st.y - scrollY * 0.06 * st.depth + smoothPtrY * st.depth, height, 32);
         const pulse = 0.72 + 0.28 * Math.sin(st.phase);
         const halo = st.haloSize * (0.94 + 0.08 * Math.sin(st.phase));
+        const spk = st.spikeSize * (0.88 + 0.14 * pulse);
 
         ctx.globalAlpha = 0.92 * pulse;
         ctx.drawImage(st.sprite, drawX - halo * 0.5, drawY - halo * 0.5, halo, halo);
-
-        const len = st.spikeLen * (0.85 + 0.18 * pulse);
-        const rayGradH = ctx.createLinearGradient(drawX - len, drawY, drawX + len, drawY);
-        rayGradH.addColorStop(0, `rgba(${st.tint}, 0)`);
-        rayGradH.addColorStop(0.5, `rgba(${st.tint}, ${(0.78 * pulse).toFixed(3)})`);
-        rayGradH.addColorStop(1, `rgba(${st.tint}, 0)`);
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = rayGradH;
-        ctx.lineWidth = 1.05;
-        ctx.beginPath();
-        ctx.moveTo(drawX - len, drawY);
-        ctx.lineTo(drawX + len, drawY);
-        ctx.stroke();
-
-        const rayGradV = ctx.createLinearGradient(drawX, drawY - len, drawX, drawY + len);
-        rayGradV.addColorStop(0, `rgba(${st.tint}, 0)`);
-        rayGradV.addColorStop(0.5, `rgba(${st.tint}, ${(0.78 * pulse).toFixed(3)})`);
-        rayGradV.addColorStop(1, `rgba(${st.tint}, 0)`);
-        ctx.strokeStyle = rayGradV;
-        ctx.beginPath();
-        ctx.moveTo(drawX, drawY - len);
-        ctx.lineTo(drawX, drawY + len);
-        ctx.stroke();
+        ctx.drawImage(st.spikeSprite, drawX - spk * 0.5, drawY - spk * 0.5, spk, spk);
 
         ctx.fillStyle = `rgba(255, 255, 255, ${(0.96 * pulse).toFixed(3)})`;
         ctx.beginPath();
@@ -786,6 +820,10 @@
     root.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resizeCanvas, 180);
+    }, { passive: true });
+
+    root.addEventListener("scroll", () => {
+      latestScrollY = root.scrollY || 0;
     }, { passive: true });
 
     root.addEventListener("pointermove", (e) => {

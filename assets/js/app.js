@@ -63,29 +63,11 @@
 
             <div class="nav-item" data-dropdown="services">
               <a href="#services" class="nav-link" data-spy="services" data-toggle-section="services" aria-expanded="false">
-                Astrology <i class="fa-solid fa-chevron-down fa-xs"></i>
+                AstroNum <i class="fa-solid fa-chevron-down fa-xs"></i>
               </a>
               <div class="nav-dropdown nav-dropdown-wide">
                 ${serviceGroupsHtml}
               </div>
-            </div>
-
-            <div class="nav-item" data-dropdown="tools">
-              <a href="#tools" class="nav-link" data-spy="tools" data-toggle-section="tools" aria-expanded="false">
-                Numerology <i class="fa-solid fa-chevron-down fa-xs"></i>
-              </a>
-              <div class="nav-dropdown nav-dropdown-sm">
-                <a href="#tools" data-tool-tab="numerology">
-                  <span><i class="fa-solid fa-calculator" style="color:var(--accent);margin-right:8px;"></i>Life Path &amp; Pyramid</span>
-                </a>
-                <a href="#tools" data-tool-tab="marriage">
-                  <span><i class="fa-solid fa-heart" style="color:var(--accent);margin-right:8px;"></i>Marriage Match</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="nav-item">
-              <a href="#horoscope" class="nav-link" data-spy="horoscope" data-toggle-section="horoscope" aria-expanded="false">Daily Forecasts</a>
             </div>
 
             <div class="nav-item">
@@ -119,16 +101,12 @@
       <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
         <div class="mobile-nav-list">
           <a href="#home" class="mobile-nav-link mobile-jump">Home</a>
-          <a href="#horoscope" class="mobile-nav-link mobile-jump" data-toggle-section="horoscope" aria-expanded="false">
-            <span>Daily Forecasts</span>
-            <span class="mobile-toggle-state">Open</span>
-          </a>
           <a href="#about" class="mobile-nav-link mobile-jump" data-toggle-section="about" aria-expanded="false">
             <span>About Us</span>
             <span class="mobile-toggle-state">Open</span>
           </a>
           <button type="button" class="mobile-nav-link" id="mobileServicesToggle" style="width:100%;text-align:left;cursor:pointer;font-family:inherit;font-size:1rem;">
-            <span>Astrology Services (10 Specialties)</span>
+            <span>AstroNum Services (10 Specialties)</span>
             <i class="fa-solid fa-chevron-down"></i>
           </button>
           <div class="mobile-sublist" id="mobileServicesList">
@@ -143,7 +121,7 @@
             <span class="mobile-toggle-state">Open</span>
           </a>
           <a href="#gemstones" class="mobile-nav-link mobile-jump" data-toggle-section="gemstones" aria-expanded="false">
-            <span>24 Astrological Gemstones</span>
+            <span>9 Astrological Gemstones</span>
             <span class="mobile-toggle-state">Open</span>
           </a>
           <a href="#tools" class="mobile-nav-link mobile-jump" data-toggle-section="tools" data-tool-tab="numerology" aria-expanded="false">
@@ -285,7 +263,7 @@
   }
 
   function initScrollSpy() {
-    const sections = ["home", "horoscope", "about", "services", "packages", "gemstones", "tools", "testimonials", "contact"]
+    const sections = ["home", "about", "services", "packages", "gemstones", "tools", "testimonials", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -369,9 +347,8 @@
     let animFrame = null;
 
     const TOGGLE_GROUPS = {
-      services: { ids: ["services", "journey"], label: "Astrology" },
-      tools: { ids: ["tools"], label: "Numerology" },
-      horoscope: { ids: ["horoscope"], label: "Daily Forecasts" },
+      services: { ids: ["services", "journey"], label: "AstroNum" },
+      tools: { ids: ["tools"], label: "Calculators" },
       gemstones: { ids: ["gemstones"], label: "Gemstones" },
       about: { ids: ["about"], label: "About Us" },
       packages: { ids: ["packages"], label: "Guidance Plans" },
