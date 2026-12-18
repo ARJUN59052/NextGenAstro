@@ -1996,8 +1996,12 @@
         testimonialsGrid.style.display = "";
         let pool = DATA.testimonials;
         if (activeCountry !== "All") {
-          const matching = DATA.testimonials.filter((t) => t.location.toLowerCase().includes(activeCountry.toLowerCase()));
-          pool = matching.length ? matching.concat(DATA.testimonials.filter((t) => !matching.includes(t)).slice(0, Math.max(0, 2 - matching.length))) : DATA.testimonials;
+          const targetLower = activeCountry.toLowerCase();
+          const matching = DATA.testimonials.filter((t) =>
+            (t.country && t.country.toLowerCase() === targetLower) ||
+            t.location.toLowerCase().includes(targetLower)
+          );
+          pool = matching.length ? matching : DATA.testimonials;
         }
         const items = showAllTestimonials || activeCountry !== "All" ? pool : pool.slice(0, 4);
         testimonialsGrid.innerHTML = items

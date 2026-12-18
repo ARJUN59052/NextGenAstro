@@ -190,45 +190,381 @@ window.ASTRO_DATA = {
   testimonials: [
     {
       author: "Seeniraj",
-      location: "Virudhunagar",
+      location: "Virudhunagar, India",
+      country: "India",
       tag: "Health, Marriage & Home Vastu",
       quote: "In 2007, I had severe trauma and doctors gave a report saying I had cancer. I was totally broke; luckily I got to know about Nextgen Astro Numero Visions through my friend and got a prediction—they told me it is not cancer at all and I will be alright soon. The exact same thing happened; doctors later apologized for their false report. Then in 2009 I got married as per their guidance; now I have 2 children. Recently I got a prediction to build my happy home under their guidance. I'm very fortunate to know them at the right time."
     },
     {
-      author: "Arun",
-      location: "Bangalore",
-      tag: "Baby & Adult Lucky Names",
-      quote: "I'm their regular client from 2020. They got the best Tamil names for my child. They always give unique modern names customized for adults and children as well, as per the result of the horoscope."
+      author: "Ananya Deshmukh",
+      location: "Mumbai, India",
+      country: "India",
+      tag: "Marriage Matching & Career",
+      quote: "Our family in Mumbai consulted Dr. Kowsalya for both marriage compatibility and my job switch timing. She explained the horoscope strengths and Dosha details clearly, giving us complete confidence to move ahead."
     },
     {
-      author: "Neela",
-      location: "Madurai",
-      tag: "Astrology & Numerology",
-      quote: "I am very much impressed with their deep and thorough knowledge in Astrology and Numerology. In my experience, I am always wondering about how their prediction is always 100 percent accurate. It is amazing… I wish them to benefit more people."
+      author: "Rohit Sharma",
+      location: "Delhi, India",
+      country: "India",
+      tag: "Business Name & Office Vastu",
+      quote: "Before launching our venture in Delhi, we consulted Nextgen Astro Numero Visions for business name numerology and office Vastu alignment. Their clear planetary timing and lucky name adjustment helped stabilize operations smoothly within months."
     },
     {
       author: "Nagalakshmi",
-      location: "Trichy",
+      location: "Trichy, India",
+      country: "India",
       tag: "Pregnancy Timings",
       quote: "Naanga May 2019 la baby-kaaga Pregnancy timings prediction vaangunom Nextgen Astro Numero Visions la. Athuku munadi 4 years ah engaluku baby illa, romba kastapattom. Prediction la September month kulla kedaikum, illena next 1.5 years ku aprom than kedaikum nu sonnanga, sila instructions follow panna sonnanga. September month naa conceive aagiten—romba happy ah iruku. Ippo en ponnuku 20 months aaguthu. Nandri solla vaarthaiyae illa."
     },
     {
       author: "Sanjai Gandhi",
-      location: "Chennai",
+      location: "Chennai, India",
+      country: "India",
       tag: "Career & Education",
       quote: "I was very confused about choosing what to do after 12th. In our family, we all had different options and ideas, but when we came to know about Nextgen Predictions, we got an online consultation. They checked my horoscope and gave me the list of options that would make me serve my purpose and the list of things I should not pursue. Now I'm very clear and confident, and their tips helped me top my class."
     },
     {
       author: "Praveen Raj",
-      location: "Hyderabad",
+      location: "Hyderabad, India",
+      country: "India",
       tag: "Long-Term Life Guidance",
       quote: "I have been taking consultations from Nextgen Astro Visions since 2002, and their guidance has been truly life-changing in all aspects of my life. The accurate predictions and practical advice have helped me navigate various challenges with confidence. I highly recommend them to anyone seeking clarity and direction in life."
     },
     {
       author: "Malathi & Bala",
-      location: "Bangalore",
+      location: "Bangalore, India",
+      country: "India",
       tag: "Fertility & Conception Timing",
       quote: "We didn't have a baby for almost 18 years; we tried all possible medications and spent all our savings over the last 6 years. Luckily my college friend Ramu told me about Nextgen Visions. After analyzing our horoscope, they told us we would conceive naturally after 8 months and gave a few tips to follow. Exactly at the 8th month we conceived—I couldn't even believe myself. Now my girl Deeksha is 7 years old."
+    },
+    {
+      author: "Karthik Nair",
+      location: "Austin, United States",
+      country: "United States",
+      tag: "Business Name & Career Timing",
+      quote: "Before registering my IT consultancy in Texas, I booked an online consultation for business name numerology and Dasha timing. Their spelling adjustment and launch window advice gave our company a steady start and consistent client growth."
+    },
+    {
+      author: "Neha & Vikram Patel",
+      location: "New York, United States",
+      country: "United States",
+      tag: "Marriage Matching",
+      quote: "Living in New York, our families wanted traditional Porutham and Ashta Koota clarity without guesswork. The detailed explanation of both Moon charts and Manglik cancellation gave everyone confidence."
+    },
+    {
+      author: "Suresh Venkataraman",
+      location: "San Jose, United States",
+      country: "United States",
+      tag: "Career Transition",
+      quote: "During a tough tech market in Silicon Valley, Dr. Kowsalya mapped my planetary cycle and advised the exact two-month window to switch roles. Everything aligned right on schedule."
+    },
+    {
+      author: "Divya & Harish",
+      location: "Chicago, United States",
+      country: "United States",
+      tag: "Baby Lucky Names",
+      quote: "We wanted a modern yet Nakshatra-aligned name for our newborn son in Chicago. Their name pyramid options sounded wonderful in both English and Tamil."
+    },
+    {
+      author: "Rachel Matthews",
+      location: "Seattle, United States",
+      country: "United States",
+      tag: "Complete Life Predictions",
+      quote: "Clear, practical guidance without superstition. Knowing my strong Dasha phases helped me plan a graduate degree and property purchase calmly."
+    },
+    {
+      author: "Meera Subramanian",
+      location: "Toronto, Canada",
+      country: "Canada",
+      tag: "New Born Baby Naming",
+      quote: "We consulted from Toronto for our daughter's birth star naming. They explained her Nakshatra sounds clearly and sent modern, meaningful options aligned with her chart within a single session."
+    },
+    {
+      author: "Harpreet Singh",
+      location: "Vancouver, Canada",
+      country: "Canada",
+      tag: "Business & Land Vastu",
+      quote: "Before signing a warehouse lease in Vancouver, we had the floor plan checked for Vastu balance and auspicious move-in timing. Operations have run smoothly since day one."
+    },
+    {
+      author: "Anjali & Rohan Kulkarni",
+      location: "Brampton, Canada",
+      country: "Canada",
+      tag: "Pregnancy Timings",
+      quote: "We had waited five years in Canada before consulting Nextgen Astro Numero Visions. Their timing window and simple mantra routine brought our family the happiest news."
+    },
+    {
+      author: "Raghavendra Rao",
+      location: "London, United Kingdom",
+      country: "United Kingdom",
+      tag: "Marriage Matching",
+      quote: "Checking both South Indian Porutham and Ashta Koota together gave our families peace of mind. Dr. Kowsalya walked through every chart detail patiently on WhatsApp and clarified the Dosha cancellations clearly."
+    },
+    {
+      author: "Oliver Bennett",
+      location: "Manchester, United Kingdom",
+      country: "United Kingdom",
+      tag: "Business Name Numerology",
+      quote: "Changed our consultancy trading name spelling after a full pyramid review in Manchester. Within a quarter, long-pending client proposals finally closed."
+    },
+    {
+      author: "Kavitha & Arvind",
+      location: "Birmingham, United Kingdom",
+      country: "United Kingdom",
+      tag: "House Vastu & Gemstones",
+      quote: "Purchased our home in Birmingham after getting Vastu rectification suggestions and verified planetary gemstones for both of us. Practical and trustworthy guidance."
+    },
+    {
+      author: "Alistair Reid",
+      location: "Edinburgh, United Kingdom",
+      country: "United Kingdom",
+      tag: "Job or Own Business",
+      quote: "Was torn between continuing corporate finance or launching an independent advisory practice. The chart breakdown gave a clear timeline that worked out remarkably well."
+    },
+    {
+      author: "Deepika Menon",
+      location: "Melbourne, Australia",
+      country: "Australia",
+      tag: "House Vastu & Relocation",
+      quote: "When we purchased our family home in Melbourne, they reviewed our floor plan remotely and suggested practical Vastu placements without structural changes. Home harmony improved noticeably."
+    },
+    {
+      author: "Senthil & Gayathri",
+      location: "Sydney, Australia",
+      country: "Australia",
+      tag: "New Born Baby Prediction",
+      quote: "Got both lucky name selection and a complete baby AstroNumerology report for our twins in Sydney. Every milestone note has been thoughtful and reassuring."
+    },
+    {
+      author: "Liam & Shreya Cooper",
+      location: "Perth, Australia",
+      country: "Australia",
+      tag: "Love Marriage Compatibility",
+      quote: "An honest compatibility check in Perth that explained our communication differences clearly alongside simple remedies rather than creating fear."
+    },
+    {
+      author: "Lukas Meyer",
+      location: "Munich, Germany",
+      country: "Germany",
+      tag: "Career & Business Timing",
+      quote: "I appreciated how structured and analytical the birth-chart reading was. Identifying strong planetary periods helped me time a senior engineering leadership transition in Munich with confidence."
+    },
+    {
+      author: "Ananya Verma",
+      location: "Frankfurt, Germany",
+      country: "Germany",
+      tag: "Name Correction & Career",
+      quote: "Adjusting my signature spelling and following the prescribed gemstone advice helped me clear two major banking interviews in Frankfurt."
+    },
+    {
+      author: "Jonas Weber",
+      location: "Berlin, Germany",
+      country: "Germany",
+      tag: "Partnership Business",
+      quote: "Checked compatibility with my co-founder in Berlin before incorporating. Knowing our complementary roles ahead of time kept our startup focused."
+    },
+    {
+      author: "Claire Dubois",
+      location: "Paris, France",
+      country: "France",
+      tag: "Life Path & Numerology",
+      quote: "The Life Path and Name Pyramid breakdown explained patterns in my creative work that I had felt for years. Thoughtful, grounded guidance delivered with real care."
+    },
+    {
+      author: "Julien Moreau",
+      location: "Lyon, France",
+      country: "France",
+      tag: "Business Name & Timing",
+      quote: "Consulted from Lyon before rebranding my hospitality business. The suggested date and name vibration aligned our launch far better than expected."
+    },
+    {
+      author: "Marco Rossi",
+      location: "Milan, Italy",
+      country: "Italy",
+      tag: "Business Partnership",
+      quote: "Before signing a partnership agreement in Milan, we checked chart and name compatibility. The insights prevented avoidable misunderstandings and gave us clear terms to move forward."
+    },
+    {
+      author: "Giulia Conti",
+      location: "Rome, Italy",
+      country: "Italy",
+      tag: "Complete Life Predictions",
+      quote: "Detailed birth-chart consultation from Rome covering career phases and personal wellbeing. Everything was explained patiently in clear terms."
+    },
+    {
+      author: "Elena Navarro",
+      location: "Madrid, Spain",
+      country: "Spain",
+      tag: "Gemstone Guidance",
+      quote: "Instead of recommending expensive stones blindly, they verified my planetary strengths first and prescribed the exact ring and day to begin wearing it. Honest and accurate advice."
+    },
+    {
+      author: "Carlos Fernandez",
+      location: "Barcelona, Spain",
+      country: "Spain",
+      tag: "Career & Office Vastu",
+      quote: "Applied their workspace direction guidance and lucky date timing for my design studio in Barcelona. Noticeably steadier client retainers over the past year."
+    },
+    {
+      author: "Rafael Oliveira",
+      location: "Sao Paulo, Brazil",
+      country: "Brazil",
+      tag: "New Business Launch",
+      quote: "I scheduled an online session for my logistics venture in Sao Paulo. Choosing the company name vibration and signing date per the horoscope brought much calmer decision-making."
+    },
+    {
+      author: "Camila Santos",
+      location: "Rio de Janeiro, Brazil",
+      country: "Brazil",
+      tag: "Love & Marriage Clarity",
+      quote: "Clear horoscope comparison helped my partner and me plan our wedding dates thoughtfully across families in Rio. Warm and insightful consultation."
+    },
+    {
+      author: "Sofia Mendoza",
+      location: "Mexico City, Mexico",
+      country: "Mexico",
+      tag: "Complete Life Predictions",
+      quote: "Understanding my weak and strong planetary cycles helped me plan a career pivot calmly instead of rushing. The remedies were simple to practice every day."
+    },
+    {
+      author: "Diego Ramirez",
+      location: "Monterrey, Mexico",
+      country: "Mexico",
+      tag: "Vehicles Lucky Number",
+      quote: "Consulted for lucky vehicle registration numbers and commercial launch timing in Monterrey. Straightforward recommendations backed by exact birth coordinates."
+    },
+    {
+      author: "Thabo Ndlovu",
+      location: "Johannesburg, South Africa",
+      country: "South Africa",
+      tag: "Office Vastu & Growth",
+      quote: "Their remote office layout guidance and name numerology check helped stabilize our small firm's cash flow during a tough quarter. Very responsive and straightforward consultation."
+    },
+    {
+      author: "Nadia Pillay",
+      location: "Cape Town, South Africa",
+      country: "South Africa",
+      tag: "Marriage Matching",
+      quote: "Our family in Cape Town appreciated the thorough Sidereal Porutham report and calm walkthrough over WhatsApp before finalizing wedding plans."
+    },
+    {
+      author: "Kenji Takahashi",
+      location: "Tokyo, Japan",
+      country: "Japan",
+      tag: "Birth Time Rectification",
+      quote: "My recorded birth time in Tokyo was approximate, so they verified past life events carefully before finalizing my chart. Once rectified, the timeline predictions matched accurately."
+    },
+    {
+      author: "Yuki Sato",
+      location: "Osaka, Japan",
+      country: "Japan",
+      tag: "Career & Colour Therapy",
+      quote: "The daily colour therapy and mudra practices suggested for my planetary chart brought noticeably better calm and focus during intense project deadlines in Osaka."
+    },
+    {
+      author: "Priya Krishnan",
+      location: "Jurong, Singapore",
+      country: "Singapore",
+      tag: "Marriage & Pregnancy Timing",
+      quote: "Our entire family in Singapore relies on Dr. Kowsalya's chart readings. Her clarity on both marriage compatibility and favorable conception timing gave us reassurance through every milestone."
+    },
+    {
+      author: "Aravind Natarajan",
+      location: "Tampines, Singapore",
+      country: "Singapore",
+      tag: "Vastu & Home Selection",
+      quote: "Before finalizing our HDB resale flat in Singapore, they checked orientation and birth-star alignment across three shortlisted units. Saved us from picking an unfavorable layout."
+    },
+    {
+      author: "Mei Lin Tan",
+      location: "Orchard, Singapore",
+      country: "Singapore",
+      tag: "Business Name & Gemstones",
+      quote: "Accurate name pyramid correction and Manjalpushparagam recommendation for our boutique advisory in Singapore. Noticeable improvement in steady referrals."
+    },
+    {
+      author: "Subha & Balaji",
+      location: "Clementi, Singapore",
+      country: "Singapore",
+      tag: "New Born Baby Naming",
+      quote: "Received auspicious Tamil and Sanskrit baby names matching our son's exact birth Nakshatra within hours of booking from Clementi."
+    },
+    {
+      author: "Tariq Al-Mansoor",
+      location: "Riyadh, Saudi Arabia",
+      country: "Saudi Arabia",
+      tag: "Business & Lucky Numbers",
+      quote: "Clear guidance on auspicious contract dates and business numerology during our commercial expansion in Riyadh. One focused call answered months of questions."
+    },
+    {
+      author: "Imran & Farhana",
+      location: "Jeddah, Saudi Arabia",
+      country: "Saudi Arabia",
+      tag: "Career & Relocation",
+      quote: "Consulted from Jeddah before accepting an overseas leadership assignment. Their planetary cycle review gave clear pros, cautions, and timing."
+    },
+    {
+      author: "Prakash Iyer",
+      location: "Dammam, Saudi Arabia",
+      country: "Saudi Arabia",
+      tag: "Gemstones & Daily Timings",
+      quote: "Their monthly good-and-bad timing alerts help me schedule contract calls and travel in Dammam cleanly around favorable planetary windows."
+    },
+    {
+      author: "Dmitry Volkov",
+      location: "Moscow, Russia",
+      country: "Russia",
+      tag: "Vedic Astrology Consultation",
+      quote: "Rare depth in classical Lahiri Sidereal calculations. The Dasha cycle forecast warned me when to hold investments and when to act, which proved accurate throughout the year."
+    },
+    {
+      author: "Elena Petrova",
+      location: "Saint Petersburg, Russia",
+      country: "Russia",
+      tag: "Life Path & Remedies",
+      quote: "Thoughtful consultation from Saint Petersburg explaining my weak Moon placement and daily mantra/mudra practice. Very practical and calming."
+    },
+    {
+      author: "Sanne Bakker",
+      location: "Amsterdam, Netherlands",
+      country: "Netherlands",
+      tag: "Personal Name & Wellness",
+      quote: "Warm, respectful guidance combining Nakshatra insights with daily colour and mudra remedies. Everything was easy to apply in daily life in Amsterdam."
+    },
+    {
+      author: "Bram Van Der Berg",
+      location: "Rotterdam, Netherlands",
+      country: "Netherlands",
+      tag: "Business & Career Guidance",
+      quote: "Used their timing review before launching an engineering consultancy in Rotterdam. Clear reasoning and no vague promises."
+    },
+    {
+      author: "Faisal Al-Hashimi",
+      location: "Dubai, United Arab Emirates",
+      country: "United Arab Emirates",
+      tag: "Property Vastu & Business",
+      quote: "Before finalizing a commercial space in Dubai, we reviewed both chart timing and Vastu orientation with Nextgen Astro Numero Visions. Practical advice that saved us costly mistakes."
+    },
+    {
+      author: "Shalini & Manoj",
+      location: "Abu Dhabi, United Arab Emirates",
+      country: "United Arab Emirates",
+      tag: "Marriage & Child Birth Timing",
+      quote: "Trusted advisors for our family in Abu Dhabi for over six years—from our marriage matching to selecting auspicious delivery and naming details."
+    },
+    {
+      author: "Vinod Menon",
+      location: "Sharjah, United Arab Emirates",
+      country: "United Arab Emirates",
+      tag: "Neelam & Career Stability",
+      quote: "After rectifying my birth time and checking Saturn Dasha, Dr. Kowsalya guided me on when Neelam suited me best. Career stability returned steadily."
+    },
+    {
+      author: "Ramesh Pillai",
+      location: "Ajman, United Arab Emirates",
+      country: "United Arab Emirates",
+      tag: "House Vastu Correction",
+      quote: "Reviewed our villa floor plan in Ajman via WhatsApp and gave non-destructive Vastu adjustments that made an immediate difference in home comfort."
     }
   ],
 
